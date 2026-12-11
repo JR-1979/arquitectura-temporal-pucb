@@ -1,0 +1,41 @@
+id,asignatura,anio,regimen,cuatrimestre,area,horas_totales
+MI,Módulo Introductorio,1,Bimestral,NA,NA,NA
+1,Introducción a la Biología,1,Cuatrimestral,1,Formación Disciplinar Específica en Ciencias Biológicas,90
+2,Historia y Política de la Educación,1,Cuatrimestral,1,Formación Pedagógica,45
+3,"Taller de Oralidad, Lectura y Escritura",1,Cuatrimestral,1,Formación General,45
+4,Química General,1,Cuatrimestral,1,Formación Básica en Ciencias,90
+5,Biología Celular y Molecular,1,Cuatrimestral,2,Formación Disciplinar Específica en Ciencias Biológicas,120
+6,Pedagogía,1,Cuatrimestral,2,Formación Pedagógica,45
+7,Introducción al Conocimiento Científico,1,Cuatrimestral,2,Formación General,45
+8,Física General y Biológica,1,Cuatrimestral,2,Formación Básica en Ciencias,90
+9,Matemática,1,Anual,NA,Formación Básica en Ciencias,120
+10,Práctica Profesional Docente I,1,Anual,NA,Formación de la Práctica Profesional Docente,60
+11,Didáctica General,2,Cuatrimestral,1,Formación Pedagógica,45
+12,Sujeto de la Educación,2,Cuatrimestral,1,Formación Pedagógica,45
+13,Biología Vegetal I,2,Cuatrimestral,1,Formación Disciplinar Específica en Ciencias Biológicas,90
+14,Biología Animal I,2,Cuatrimestral,1,Formación Disciplinar Específica en Ciencias Biológicas,90
+15,Química Orgánica,2,Cuatrimestral,1,Formación Básica en Ciencias,90
+16,Química Biológica,2,Cuatrimestral,2,Formación Básica en Ciencias,90
+17,Bioestadística,2,Cuatrimestral,2,Formación Básica en Ciencias,60
+18,Biología Vegetal II,2,Cuatrimestral,2,Formación Disciplinar Específica en Ciencias Biológicas,90
+19,Biología Animal II,2,Cuatrimestral,2,Formación Disciplinar Específica en Ciencias Biológicas,90
+20,Sociología de la Educación,2,Cuatrimestral,2,Formación General,60
+21,Práctica Profesional Docente II,2,Anual,NA,Formación de la Práctica Profesional Docente,60
+22,Tecnología de la Información y la Comunicación,3,Cuatrimestral,1,Formación General,45
+23,Educación para la Salud,3,Cuatrimestral,1,Formación Disciplinar Específica en Ciencias Biológicas,90
+24,Diversidad Animal,3,Cuatrimestral,1,Formación Disciplinar Específica en Ciencias Biológicas,75
+25,Anatomía y Fisiología Humana I,3,Cuatrimestral,1,Formación Disciplinar Específica en Ciencias Biológicas,60
+26,Genética General,3,Cuatrimestral,2,Formación Disciplinar Específica en Ciencias Biológicas,90
+27,Diversidad Vegetal,3,Cuatrimestral,2,Formación Disciplinar Específica en Ciencias Biológicas,75
+28,Anatomía y Fisiología Humana II,3,Cuatrimestral,2,Formación Disciplinar Específica en Ciencias Biológicas,60
+29,Ciencias de la Tierra,3,Cuatrimestral,2,Formación Disciplinar Específica en Ciencias Biológicas,75
+30,Didáctica Específica,3,Anual,NA,Formación Pedagógica,120
+31,Práctica Profesional Docente III,3,Anual,NA,Formación de la Práctica Profesional Docente,120
+32,Investigación Educativa,4,Cuatrimestral,1,Formación General,45
+33,Ecología y Conservación,4,Cuatrimestral,1,Formación Disciplinar Específica en Ciencias Biológicas,75
+34,Inglés,4,Cuatrimestral,1,Formación General,45
+35,Educación Sexual Integral,4,Cuatrimestral,1,Formación Disciplinar Específica en Ciencias Biológicas,45
+36,Evolución,4,Cuatrimestral,2,Formación Disciplinar Específica en Ciencias Biológicas,90
+37,Educación y Problemática Ambiental,4,Cuatrimestral,2,Formación Disciplinar Específica en Ciencias Biológicas,75
+38,Optativa,4,Anual,NA,Horas de Asignación Libre,210
+39,Residencia Pedagógica,4,Anual,NA,Formación de la Práctica Profesional Docente,210

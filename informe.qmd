@@ -1,0 +1,2739 @@
+---
+title: "Arquitectura temporal del currículo"
+subtitle: "Análisis descriptivo de la carga horaria prescripta del Profesorado Universitario en Ciencias Biológicas"
+lang: es
+date: today
+date-format: "DD/MM/YYYY"
+
+format:
+  html:
+    theme: cosmo
+    css: estilos.css
+    toc: true
+    toc-location: left
+    toc-title: "Contenido"
+    toc-depth: 3
+    number-sections: true
+    code-fold: true
+    code-summary: "Ver código R"
+    code-tools: true
+    code-copy: true
+    embed-resources: true
+    fig-width: 10
+    fig-height: 6
+    fig-dpi: 300
+
+execute:
+  echo: true
+  warning: false
+  message: false
+  error: false
+
+editor: source
+---
+
+
+```{r}
+#| label: configuracion
+#| include: false
+
+library(tidyverse)
+library(patchwork)
+library(ggrepel)
+library(scales)
+library(gt)
+library(reactable)
+library(writexl)
+
+options(
+  scipen = 999,
+  digits = 4
+)
+
+theme_set(
+  theme_minimal(base_size = 12)
+)
+```
+
+# Introducción
+
+La organización temporal constituye una dimensión estructural del
+currículo, en tanto expresa la distribución, articulación y
+secuenciación de los componentes de una propuesta formativa. En este
+informe se emplea la expresión *arquitectura temporal del currículo*
+para designar la configuración que resulta de la asignación,
+distribución y organización del tiempo prescripto en un plan de
+estudios. Esta perspectiva reconoce que planes con cargas horarias
+globales similares pueden organizar ese tiempo de maneras muy
+diferentes.
+
+En el ámbito universitario argentino, el Sistema Argentino de Créditos
+Académicos Universitarios (SACAU), creado por la Resolución ME N.º
+2598/2023 y modificado por la Resolución SE-MCH N.º 556/2025, establece
+el Crédito de Referencia del Estudiante (CRE) como valor organizador del
+diseño de los planes de estudio, e incorpora tanto el tiempo de
+interacción pedagógica como el trabajo autónomo del estudiante. En la
+Universidad Nacional de Misiones, la Resolución CS N.º 218/2023 aprobó
+el plan de trabajo para su implementación y la Resolución CS N.º
+132/2025 estableció la adecuación obligatoria de los planes de estudio,
+fijó el valor institucional del CRE en 25 horas de trabajo total del
+estudiante y dispuso que las cargas horarias de los espacios
+curriculares se expresen en horas y en créditos.
+
+En vista de la expresión del plan en CRE, este informe caracteriza la
+arquitectura temporal del plan de estudios vigente del Profesorado
+Universitario en Ciencias Biológicas (PUCB) de la Facultad de Ciencias
+Forestales de la Universidad Nacional de Misiones. El análisis se
+organiza en torno a cinco preguntas: cuánto tiempo prescribe el plan,
+cómo se reparte entre campos y áreas de formación, cómo se distribuye a
+lo largo de la carrera, cómo se organiza la semana de cursada y cómo se
+expresa en créditos.
+
+El informe tiene un alcance descriptivo. No formula propuestas de
+modificación ni selecciona entre los escenarios normativos de
+referencia: procura ofrecer una línea de base cuantitativa, documental
+y reproducible para el proceso de adecuación del plan.
+
+# Materiales y métodos
+
+## Diseño y alcance del estudio
+
+Se realizó un estudio descriptivo, cuantitativo y documental
+de la organización temporal del currículo prescripto.
+
+La unidad de análisis corresponde a cada espacio curricular
+identificado en la documentación del plan de estudios.
+
+El análisis se circunscribe a las cargas horarias
+prescriptas y a su organización temporal nominal, sin
+considerar los horarios efectivos de cursada ni las
+variaciones derivadas de la implementación del currículo.
+
+## Base documental y universo de análisis
+
+La base de datos curricular se construyó mediante la
+sistematización de las tablas de cargas horarias y del
+documento de correlatividades del PUCB.
+
+Para cada espacio curricular se registraron su identificador,
+denominación, año académico, régimen de cursada, cuatrimestre,
+área de formación y carga horaria total.
+
+Se distinguieron dos universos de análisis:
+
+- **Universo documental:** comprende los 40 espacios
+  curriculares identificados en el plan de estudios.
+
+- **Universo de análisis horario:** comprende los espacios
+  curriculares que poseen carga horaria documentada.
+
+El Módulo Introductorio se conserva en la base documental,
+pero se excluye de los cálculos horarios debido a que su
+carga horaria no se encuentra especificada.
+
+Esta ausencia de información se registra como dato faltante
+y no como una carga horaria equivalente a cero.
+
+## Dimensiones de la arquitectura temporal
+
+La caracterización temporal del currículo se fundamenta
+en la magnitud horaria de cada espacio curricular y en
+sus dos componentes: la duración nominal y la intensidad
+horaria semanal.
+
+### Magnitud horaria
+
+Corresponde a la cantidad total de horas reloj prescriptas
+para cada espacio curricular.
+
+Se representa mediante $H_j$, donde $j$ identifica
+el espacio curricular considerado.
+
+### Duración nominal
+
+Corresponde a la extensión temporal nominal del espacio
+curricular, expresada en semanas.
+
+Se representa mediante $S_j$ y se establece considerando
+15 semanas para los espacios cuatrimestrales y 30 semanas
+para los espacios anuales.
+
+Estas duraciones constituyen convenciones analíticas y no
+mediciones del tiempo efectivo de cursada.
+
+### Intensidad horaria semanal media
+
+Expresa la relación entre la magnitud horaria y la
+duración nominal de cada espacio curricular.
+
+Se calcula mediante:
+
+$$
+IHSM_j = \frac{H_j}{S_j}
+$$
+
+El indicador se expresa en horas reloj por semana.
+
+Por definición, la magnitud resulta del producto de la
+duración por la intensidad ($H_j = S_j \times IHSM_j$). La
+distinción permite comparar espacios con diferentes
+regímenes de duración, sin confundir la carga horaria
+acumulada con su distribución semanal nominal.
+
+### Perfiles relativos de las áreas
+
+Para comparar las áreas de formación se construyeron tres
+índices relativos, que comparan cada agrupamiento con el
+conjunto curricular: dos referidos a sus dimensiones temporales,
+la duración y la intensidad semanal, y un tercero que integra
+ambas.
+
+La duración relativa (DR) compara la duración media de los
+espacios del área con la del conjunto curricular, donde $S_i$ y
+$S_T$ son las duraciones acumuladas del área y del currículo, y
+$n_i$ y $N$, sus cantidades de espacios:
+
+$$
+DR_i = \frac{S_i / n_i}{S_T / N}
+$$
+
+La intensidad relativa (IR) compara la intensidad semanal del
+área, ponderada por la duración de sus espacios, con la del
+conjunto curricular, donde $H_i$ y $H_T$ son las cargas horarias
+del área y del currículo:
+
+$$
+IR_i = \frac{H_i / S_i}{H_T / S_T}
+$$
+
+El índice de carga horaria relativa (ICHR) compara la
+participación del área en la carga horaria total con su
+participación en la cantidad de espacios. Como la carga horaria
+media resulta del producto entre la duración media y la
+intensidad semanal ponderada, también se obtiene como el
+producto de los dos índices anteriores:
+
+$$
+ICHR_i = \frac{H_i / H_T}{n_i / N} = DR_i \times IR_i
+$$
+
+El valor 1 representa la referencia curricular. Valores
+superiores o inferiores a uno indican duraciones, intensidades
+semanales o cargas horarias medias mayores o menores que las del
+conjunto del currículo. En la @sec-nota-perfiles se presenta un
+ejemplo detallado del cálculo.
+
+## Organización temporal del currículo
+
+La trayectoria curricular se organizó en cuatro años
+académicos y ocho períodos cuatrimestrales consecutivos.
+
+Para los análisis por período, la carga horaria de los
+espacios curriculares anuales se distribuyó en partes
+iguales entre los dos cuatrimestres del año correspondiente.
+
+Esta distribución constituye una convención analítica
+que permite integrar espacios curriculares de diferente
+duración en una escala temporal común.
+
+La concurrencia curricular se define a partir de los
+espacios nominalmente activos en cada período, sin
+presuponer la simultaneidad efectiva de sus horarios
+de cursada.
+
+## Expresión en créditos y escenarios de referencia
+
+La carga horaria se expresó en créditos mediante:
+
+$$
+CRE = \frac{H \times f}{25}
+$$
+
+donde $H$ representa las horas de interacción pedagógica,
+$f$ el factor de trabajo total, cociente entre el trabajo
+total del estudiante y las horas de interacción pedagógica,
+y 25 el valor institucional del CRE (Resolución CS N.º
+132/2025). Un factor igual a 2 supone, por ejemplo, una hora
+de trabajo autónomo por cada hora de interacción pedagógica.
+
+Dado que cada espacio curricular puede requerir un trabajo
+autónomo diferente, el factor del plan corresponde al
+promedio ponderado por las horas de cada espacio:
+
+$$
+f = \frac{\sum_j H_j \times f_j}{\sum_j H_j}
+$$
+
+La normativa establece para las carreras de grado un mínimo
+de 240 CRE y de 2100 horas de interacción pedagógica, y
+contempla un margen del 25 % sobre esos mínimos (Resolución
+SE-MCH N.º 556/2025). A partir de estos valores se definieron
+dos escenarios de referencia, que se presentan en pie de
+igualdad:
+
+- **Escenario mínimo:** 2100 horas de interacción pedagógica.
+- **Escenario con margen del 25 %:** 2625 horas, como opción
+  de implementación prevista por la normativa, cuya adopción
+  corresponde a la institución.
+
+Para los créditos se consideró la banda comprendida entre
+240 CRE y 300 CRE (mínimo más el 25 %). Para cada escenario
+se calculó su ventana de factor, es decir, los valores de
+$f$ con los que alcanza ambos límites:
+
+$$
+f_{240} = \frac{240 \times 25}{H} \qquad f_{300} = \frac{300 \times 25}{H}
+$$
+
+## Procesamiento y reproducibilidad
+
+El procesamiento de los datos, la construcción de los
+indicadores y la elaboración de las representaciones
+gráficas se realizaron mediante el lenguaje R y el
+sistema de publicación científica Quarto.
+
+La base curricular se sometió a controles de integridad
+orientados a verificar la unicidad de los identificadores,
+la disponibilidad de las cargas horarias y la consistencia
+de los totales documentados.
+
+Los procedimientos computacionales principales se encuentran
+disponibles mediante bloques de código desplegables,
+permitiendo una lectura centrada en los resultados y,
+alternativamente, la consulta de los procedimientos
+utilizados para su obtención.
+
+```{r}
+#| label: importar-base
+#| echo: true
+#| code-fold: true
+#| code-summary: "Ver código de importación de la base curricular"
+
+plan <- read_csv(
+  "datos/plan_vigente.csv",
+  na = "NA",
+  col_types = cols(
+    id = col_character(),
+    asignatura = col_character(),
+    anio = col_integer(),
+    regimen = col_character(),
+    cuatrimestre = col_integer(),
+    area = col_character(),
+    horas_totales = col_double()
+  )
+)
+```
+
+```{r}
+#| label: validar-base
+#| include: false
+
+stopifnot(
+  nrow(plan) == 40,
+  n_distinct(plan$id) == 40,
+  sum(!is.na(plan$horas_totales)) == 39,
+  sum(is.na(plan$horas_totales)) == 1,
+  sum(plan$horas_totales, na.rm = TRUE) == 3165
+)
+
+plan_horas <- plan |>
+  filter(!is.na(horas_totales))
+
+resumen_integridad <- tibble(
+  indicador = c(
+    "Espacios curriculares identificados",
+    "Espacios con carga horaria documentada",
+    "Espacios sin carga horaria documentada",
+    "Carga horaria total documentada (h)"
+  ),
+  valor = c(
+    nrow(plan),
+    nrow(plan_horas),
+    sum(is.na(plan$horas_totales)),
+    sum(plan_horas$horas_totales)
+  )
+)
+```
+
+```{r}
+#| label: construir-base-mdi
+#| echo: true
+#| code-fold: true
+#| code-summary: "Ver construcción de la base analítica temporal"
+
+plan_mdi <- plan_horas |>
+  mutate(
+    semanas_nominales = case_when(
+      regimen == "Cuatrimestral" ~ 15,
+      regimen == "Anual" ~ 30,
+      TRUE ~ NA_real_
+    ),
+    intensidad_semanal = horas_totales / semanas_nominales
+  )
+```
+
+```{r}
+#| label: validar-base-mdi
+#| include: false
+
+stopifnot(
+  nrow(plan_mdi) == 39,
+  sum(plan_mdi$horas_totales) == 3165,
+  !anyNA(plan_mdi$semanas_nominales),
+  !anyNA(plan_mdi$intensidad_semanal),
+  all(plan_mdi$semanas_nominales > 0),
+  sum(plan_mdi$semanas_nominales) == 690,
+  isTRUE(
+    all.equal(
+      plan_mdi$intensidad_semanal *
+        plan_mdi$semanas_nominales,
+      plan_mdi$horas_totales
+    )
+  )
+)
+```
+
+# Resultados
+
+```{r}
+#| label: configuracion-analitica-resultados
+#| include: false
+
+# Los paquetes se cargan en el bloque de configuración inicial.
+
+# ============================================================
+# CONFIGURACIÓN VISUAL
+# ============================================================
+
+verde_profundo <- "#183B36"
+verde_principal <- "#246F68"
+verde_intermedio <- "#83B5AA"
+verde_claro <- "#EAF3F0"
+
+ocre <- "#C4A16A"
+naranja <- "#C47D32"
+naranja_claro <- "#F8EBDD"
+
+gris_azulado <- "#94A3B8"
+gris_texto <- "#334155"
+gris_secundario <- "#64748B"
+gris_borde <- "#DCE5E1"
+fondo_suave <- "#F7F9F8"
+
+formato_numero <- function(x, decimales = 2) {
+  formatC(
+    x,
+    format = "f",
+    digits = decimales,
+    decimal.mark = ",",
+    big.mark = "."
+  )
+}
+
+etiquetas_areas <- c(
+  "Formación Básica en Ciencias" =
+    "Básica en Ciencias",
+  "Formación Disciplinar Específica en Ciencias Biológicas" =
+    "Específica en Ciencias Biológicas",
+  "Formación General" =
+    "General",
+  "Formación Pedagógica" =
+    "Pedagógica",
+  "Formación de la Práctica Profesional Docente" =
+    "Práctica Profesional Docente",
+  "Horas de Asignación Libre" =
+    "Asignación Libre"
+)
+
+orden_areas <- unname(etiquetas_areas)
+
+paleta_areas <- setNames(
+  c(
+    "#83B5AA",
+    "#246F68",
+    "#94A3B8",
+    "#C4A16A",
+    "#C47D32",
+    "#766C86"
+  ),
+  orden_areas
+)
+
+# Los regímenes usan grises neutros para no confundirse
+# con los colores de las áreas de formación.
+paleta_regimenes <- c(
+  "Cuatrimestral" = "#4A5A62",
+  "Anual" = "#9AA8AF"
+)
+
+etiquetas_periodos <- paste0(
+  rep(1:4, each = 2),
+  "° año\n",
+  rep(c("1° C", "2° C"), 4)
+)
+
+tema_curricular <- function() {
+  theme_minimal(base_size = 12) +
+    theme(
+      text = element_text(color = gris_texto),
+      plot.title = element_text(
+        color = verde_profundo,
+        face = "bold",
+        size = 14
+      ),
+      plot.subtitle = element_text(
+        color = gris_secundario,
+        size = 11
+      ),
+      axis.title = element_text(
+        color = gris_texto,
+        size = 11
+      ),
+      axis.text = element_text(
+        color = gris_texto
+      ),
+      panel.grid.minor = element_blank(),
+      panel.grid.major = element_line(
+        color = gris_borde,
+        linewidth = 0.35
+      ),
+      legend.position = "bottom",
+      legend.title = element_blank(),
+      strip.text = element_text(
+        color = verde_profundo,
+        face = "bold"
+      ),
+      plot.margin = margin(12, 15, 12, 12)
+    )
+}
+
+estilo_tabla_curricular <- function(tabla) {
+  tabla |>
+    opt_row_striping() |>
+    tab_style(
+      style = list(
+        cell_fill(color = verde_profundo),
+        cell_text(
+          color = "white",
+          weight = "bold"
+        )
+      ),
+      locations = cells_column_labels()
+    ) |>
+    tab_options(
+      table.width = pct(100),
+      table.font.size = px(14),
+      table.font.color = gris_texto,
+      data_row.padding = px(8),
+      row.striping.background_color = fondo_suave,
+      table.border.top.color = verde_profundo,
+      table.border.bottom.color = verde_profundo,
+      column_labels.border.bottom.color = ocre,
+      table_body.hlines.color = gris_borde,
+      source_notes.font.size = px(11)
+    )
+}
+
+resaltar_tabla <- function(
+  tabla,
+  columnas,
+  filas = TRUE,
+  color = verde_claro
+) {
+  tabla |>
+    tab_style(
+      style = list(
+        cell_fill(color = color),
+        cell_text(weight = "bold")
+      ),
+      locations = cells_body(
+        columns = all_of(columnas),
+        rows = !!rlang::enquo(filas)
+      )
+    )
+}
+
+tarjeta_indicador <- function(
+  titulo,
+  valor,
+  detalle,
+  fondo = verde_claro,
+  color = verde_principal
+) {
+  htmltools::div(
+    style = paste0(
+      "flex:1 1 150px;",
+      "background:", fondo, ";",
+      "border-radius:6px;",
+      "padding:18px;",
+      "text-align:center;"
+    ),
+    htmltools::div(
+      style = "font-size:14px;color:#334155;",
+      titulo
+    ),
+    htmltools::div(
+      style = paste0(
+        "font-size:30px;",
+        "font-weight:700;",
+        "color:", color, ";",
+        "margin:8px 0;"
+      ),
+      valor
+    ),
+    htmltools::div(
+      style = "font-size:12px;color:#64748B;",
+      detalle
+    )
+  )
+}
+
+panel_indicadores <- function(...) {
+  htmltools::div(
+    style = paste0(
+      "display:flex;",
+      "flex-wrap:wrap;",
+      "gap:12px;",
+      "margin:22px 0;"
+    ),
+    ...
+  )
+}
+
+guardar_figura_curricular <- function(
+  grafico,
+  nombre,
+  ancho = 10,
+  alto = 6
+) {
+  ggsave(
+    filename = file.path(
+      "figuras",
+      paste0(nombre, ".png")
+    ),
+    plot = grafico,
+    width = ancho,
+    height = alto,
+    dpi = 300,
+    bg = "white"
+  )
+
+  ggsave(
+    filename = file.path(
+      "figuras",
+      paste0(nombre, ".pdf")
+    ),
+    plot = grafico,
+    width = ancho,
+    height = alto,
+    bg = "white"
+  )
+}
+
+dir.create(
+  "figuras",
+  showWarnings = FALSE,
+  recursive = TRUE
+)
+
+dir.create(
+  "resultados",
+  showWarnings = FALSE,
+  recursive = TRUE
+)
+
+# ============================================================
+# BASE ANALÍTICA INTEGRADA
+# ============================================================
+
+plan_mdi <- plan_mdi |>
+  mutate(
+    area_corta = recode(
+      as.character(area),
+      !!!etiquetas_areas
+    ),
+    campo = case_when(
+      area_corta %in% c(
+        "Básica en Ciencias",
+        "Específica en Ciencias Biológicas"
+      ) ~ "Formación Disciplinar Específica",
+
+      area_corta %in% c(
+        "General",
+        "Pedagógica",
+        "Práctica Profesional Docente"
+      ) ~ "Formación General, Pedagógica y de la Práctica",
+
+      area_corta == "Asignación Libre" ~
+        "Horas de Asignación Libre",
+
+      TRUE ~ NA_character_
+    ),
+    intensidad_semanal =
+      horas_totales / semanas_nominales
+  )
+
+stopifnot(
+  nrow(plan_mdi) == 39,
+  n_distinct(plan_mdi$id) == 39,
+  sum(plan_mdi$horas_totales) == 3165,
+  sum(plan_mdi$semanas_nominales) == 690,
+  all(plan_mdi$area_corta %in% orden_areas),
+  !anyNA(plan_mdi$campo),
+  !anyNA(plan_mdi$intensidad_semanal),
+  all(plan_mdi$semanas_nominales > 0)
+)
+
+n_total <- nrow(plan_mdi)
+h_total <- sum(plan_mdi$horas_totales)
+s_total <- sum(plan_mdi$semanas_nominales)
+
+magnitud_referencia <- h_total / n_total
+duracion_referencia <- s_total / n_total
+intensidad_referencia <- h_total / s_total
+
+# ============================================================
+# FUNCIONES ANALÍTICAS
+# ============================================================
+
+resumir_mdi <- function(datos, ...) {
+  datos |>
+    group_by(...) |>
+    summarise(
+      n_espacios = n(),
+      # Las medidas individuales se calculan antes de
+      # sobrescribir horas_totales con su suma.
+      media_horas = mean(horas_totales),
+      mediana_horas = median(horas_totales),
+      minimo_horas = min(horas_totales),
+      maximo_horas = max(horas_totales),
+      duracion_media = mean(semanas_nominales),
+      espacio_semanas = sum(semanas_nominales),
+      horas_totales = sum(horas_totales),
+      intensidad_media = mean(intensidad_semanal),
+      intensidad_ponderada =
+        horas_totales / espacio_semanas,
+      .groups = "drop"
+    ) |>
+    mutate(
+      porcentaje_espacios =
+        100 * n_espacios / n_total,
+      porcentaje_horas =
+        100 * horas_totales / h_total,
+      porcentaje_duracion =
+        100 * espacio_semanas / s_total,
+      ichr =
+        media_horas / magnitud_referencia,
+      duracion_relativa =
+        duracion_media / duracion_referencia,
+      intensidad_relativa =
+        intensidad_ponderada / intensidad_referencia
+    )
+}
+
+resumir_concentracion <- function(
+  datos,
+  variable_horas,
+  ...
+) {
+  datos |>
+    group_by(...) |>
+    summarise(
+      n_espacios = n(),
+      horas = sum({{ variable_horas }}),
+      magnitud_media = mean({{ variable_horas }}),
+      dec = 100 * n_espacios / horas,
+      cmax = 100 *
+        max({{ variable_horas }}) / horas,
+      c3 = 100 *
+        sum(
+          head(
+            sort(
+              {{ variable_horas }},
+              decreasing = TRUE
+            ),
+            3
+          )
+        ) / horas,
+      .groups = "drop"
+    )
+}
+
+# ============================================================
+# CARACTERIZACIÓN GENERAL
+# ============================================================
+
+resumen_mdi <- tibble(
+  espacios = n_total,
+  horas = h_total,
+  espacio_semanas = s_total,
+  magnitud_media = magnitud_referencia,
+  magnitud_mediana = median(plan_mdi$horas_totales),
+  duracion_media = duracion_referencia,
+  duracion_mediana = median(plan_mdi$semanas_nominales),
+  intensidad_media = mean(plan_mdi$intensidad_semanal),
+  intensidad_mediana = median(plan_mdi$intensidad_semanal),
+  intensidad_ponderada = intensidad_referencia
+)
+
+tabla_regimenes <- resumir_mdi(
+  plan_mdi,
+  regimen
+)
+
+tabla_regimenes_documental <- plan |>
+  count(
+    regimen,
+    name = "n_espacios"
+  )
+
+tabla_frecuencias <- plan_mdi |>
+  count(
+    horas_totales,
+    name = "frecuencia"
+  ) |>
+  arrange(horas_totales) |>
+  mutate(
+    porcentaje = 100 * frecuencia / n_total,
+    frecuencia_acumulada = cumsum(frecuencia),
+    porcentaje_acumulado = cumsum(porcentaje),
+    horas_acumuladas = horas_totales * frecuencia,
+    porcentaje_horas =
+      100 * horas_acumuladas / h_total
+  )
+
+cargas_horarias <- plan_mdi$horas_totales
+
+desviacion_poblacional <- sqrt(
+  mean(
+    (cargas_horarias - mean(cargas_horarias))^2
+  )
+)
+
+moda_horaria <- tabla_frecuencias |>
+  slice_max(
+    frecuencia,
+    with_ties = TRUE
+  ) |>
+  pull(horas_totales)
+
+estadisticos <- tibble(
+  n = n_total,
+  total = h_total,
+  media = mean(cargas_horarias),
+  mediana = median(cargas_horarias),
+  moda = paste(moda_horaria, collapse = "; "),
+  desviacion = desviacion_poblacional,
+  cv = 100 *
+    desviacion_poblacional / mean(cargas_horarias),
+  minimo = min(cargas_horarias),
+  q1 = unname(quantile(cargas_horarias, 0.25)),
+  q3 = unname(quantile(cargas_horarias, 0.75)),
+  maximo = max(cargas_horarias),
+  rango = diff(range(cargas_horarias)),
+  ric = IQR(cargas_horarias)
+)
+
+# ============================================================
+# COMPOSICIÓN FORMATIVA
+# ============================================================
+
+tabla_areas <- resumir_mdi(
+  plan_mdi,
+  area,
+  area_corta
+) |>
+  arrange(desc(horas_totales))
+
+tabla_campos <- resumir_mdi(
+  plan_mdi,
+  campo
+) |>
+  arrange(desc(horas_totales))
+
+tabla_relativos <- tabla_areas |>
+  select(
+    area_corta,
+    ichr,
+    duracion_relativa,
+    intensidad_relativa
+  )
+
+stopifnot(
+  isTRUE(
+    all.equal(
+      tabla_areas$ichr,
+      tabla_areas$duracion_relativa *
+        tabla_areas$intensidad_relativa
+    )
+  ),
+  isTRUE(
+    all.equal(
+      tabla_campos$ichr,
+      tabla_campos$duracion_relativa *
+        tabla_campos$intensidad_relativa
+    )
+  )
+)
+
+# ============================================================
+# ORGANIZACIÓN TEMPORAL
+# ============================================================
+
+plan_ihsm <- plan_mdi |>
+  mutate(
+    ihsm = intensidad_semanal
+  )
+
+plan_temporal <- plan_ihsm |>
+  mutate(
+    periodo_inicio = case_when(
+      regimen == "Anual" ~
+        2L * anio - 1L,
+      regimen == "Cuatrimestral" ~
+        2L * anio - 2L + cuatrimestre,
+      TRUE ~ NA_integer_
+    ),
+    periodo_fin = case_when(
+      regimen == "Anual" ~
+        2L * anio,
+      regimen == "Cuatrimestral" ~
+        periodo_inicio,
+      TRUE ~ NA_integer_
+    ),
+    n_periodos = periodo_fin - periodo_inicio + 1L,
+    horas_periodo = horas_totales / n_periodos
+  ) |>
+  rowwise() |>
+  mutate(
+    periodo = list(
+      seq.int(
+        periodo_inicio,
+        periodo_fin
+      )
+    )
+  ) |>
+  ungroup() |>
+  unnest(periodo) |>
+  mutate(
+    cuatrimestre_periodo =
+      (periodo - 1L) %% 2L + 1L,
+    ihsm_periodo = horas_periodo / 15
+  )
+
+stopifnot(
+  nrow(plan_temporal) == 46,
+  sum(plan_temporal$horas_periodo) == h_total,
+  n_distinct(plan_temporal$periodo) == 8,
+  all(
+    plan_temporal$ihsm_periodo ==
+      plan_temporal$ihsm
+  )
+)
+
+tabla_anios <- resumir_mdi(
+  plan_mdi,
+  anio
+) |>
+  arrange(anio) |>
+  mutate(
+    horas_acumuladas = cumsum(horas_totales),
+    porcentaje_acumulado =
+      100 * horas_acumuladas / h_total
+  )
+
+tabla_periodos <- plan_temporal |>
+  group_by(
+    periodo,
+    anio,
+    cuatrimestre_periodo
+  ) |>
+  summarise(
+    horas = sum(horas_periodo),
+    horas_cuatrimestrales = sum(
+      horas_periodo[regimen == "Cuatrimestral"]
+    ),
+    horas_anuales = sum(
+      horas_periodo[regimen == "Anual"]
+    ),
+    ihsm_total = horas / 15,
+    ihsm_cuatrimestral =
+      horas_cuatrimestrales / 15,
+    ihsm_anual =
+      horas_anuales / 15,
+    espacios_activos = n_distinct(id),
+    espacios_cuatrimestrales = sum(
+      regimen == "Cuatrimestral"
+    ),
+    espacios_anuales = sum(
+      regimen == "Anual"
+    ),
+    areas_activas = n_distinct(area),
+    campos_activos = n_distinct(campo),
+    intensidad_por_espacio =
+      ihsm_total / espacios_activos,
+    porcentaje_anual =
+      100 * horas_anuales / horas,
+    .groups = "drop"
+  ) |>
+  arrange(periodo) |>
+  mutate(
+    horas_acumuladas = cumsum(horas)
+  )
+
+tabla_anio_area <- plan_mdi |>
+  group_by(
+    anio,
+    area_corta
+  ) |>
+  summarise(
+    horas = sum(horas_totales),
+    .groups = "drop"
+  ) |>
+  complete(
+    anio = 1:4,
+    area_corta = orden_areas,
+    fill = list(horas = 0)
+  )
+
+tabla_periodo_area <- plan_temporal |>
+  group_by(
+    periodo,
+    area_corta
+  ) |>
+  summarise(
+    horas = sum(horas_periodo),
+    espacios_activos = n_distinct(id),
+    .groups = "drop"
+  ) |>
+  complete(
+    periodo = 1:8,
+    area_corta = orden_areas,
+    fill = list(
+      horas = 0,
+      espacios_activos = 0
+    )
+  )
+
+tabla_periodo_campo <- plan_temporal |>
+  group_by(
+    periodo,
+    campo
+  ) |>
+  summarise(
+    horas = sum(horas_periodo),
+    espacios_activos = n_distinct(id),
+    .groups = "drop"
+  ) |>
+  complete(
+    periodo = 1:8,
+    campo,
+    fill = list(
+      horas = 0,
+      espacios_activos = 0
+    )
+  )
+
+tabla_intensidad_anual <- tabla_periodos |>
+  group_by(anio) |>
+  summarise(
+    intensidad_conjunta_media = mean(ihsm_total),
+    .groups = "drop"
+  )
+
+# ============================================================
+# CONCENTRACIÓN HORARIA
+# ============================================================
+
+concentracion_global <- resumir_concentracion(
+  plan_mdi,
+  horas_totales
+)
+
+concentracion_areas <- resumir_concentracion(
+  plan_mdi,
+  horas_totales,
+  area_corta
+)
+
+concentracion_campos <- resumir_concentracion(
+  plan_mdi,
+  horas_totales,
+  campo
+)
+
+concentracion_anios <- resumir_concentracion(
+  plan_mdi,
+  horas_totales,
+  anio
+)
+
+concentracion_periodos <- resumir_concentracion(
+  plan_temporal,
+  horas_periodo,
+  periodo
+)
+
+stopifnot(
+  isTRUE(
+    all.equal(
+      concentracion_global$dec,
+      100 / magnitud_referencia
+    )
+  ),
+  all(
+    concentracion_periodos$cmax <=
+      concentracion_periodos$c3
+  ),
+  all(concentracion_periodos$c3 <= 100)
+)
+
+# ============================================================
+# MATRICES INTEGRADAS
+# ============================================================
+
+matriz_individual <- plan_ihsm |>
+  left_join(
+    tabla_areas |>
+      select(
+        area,
+        horas_area = horas_totales
+      ),
+    by = "area"
+  ) |>
+  left_join(
+    tabla_campos |>
+      select(
+        campo,
+        horas_campo = horas_totales
+      ),
+    by = "campo"
+  ) |>
+  left_join(
+    tabla_anios |>
+      select(
+        anio,
+        horas_anio = horas_totales
+      ),
+    by = "anio"
+  ) |>
+  mutate(
+    participacion_plan =
+      100 * horas_totales / h_total,
+    participacion_area =
+      100 * horas_totales / horas_area,
+    participacion_campo =
+      100 * horas_totales / horas_campo,
+    participacion_anio =
+      100 * horas_totales / horas_anio
+  ) |>
+  select(
+    id,
+    asignatura,
+    anio,
+    regimen,
+    cuatrimestre,
+    area,
+    area_corta,
+    campo,
+    horas_totales,
+    semanas_nominales,
+    intensidad_semanal,
+    participacion_plan,
+    participacion_area,
+    participacion_campo,
+    participacion_anio
+  ) |>
+  arrange(
+    anio,
+    suppressWarnings(as.integer(id))
+  )
+
+matriz_documental <- plan |>
+  left_join(
+    matriz_individual |>
+      select(
+        id,
+        area_corta,
+        campo,
+        semanas_nominales,
+        intensidad_semanal,
+        participacion_plan,
+        participacion_area,
+        participacion_campo,
+        participacion_anio
+      ),
+    by = "id"
+  )
+
+cartografia_individual <- plan_temporal |>
+  distinct(
+    id,
+    asignatura,
+    anio,
+    regimen,
+    area_corta,
+    periodo_inicio,
+    periodo_fin,
+    horas_totales,
+    semanas_nominales,
+    intensidad_semanal
+  )
+
+matriz_horaria_temporal <- tabla_periodo_area |>
+  select(
+    area_corta,
+    periodo,
+    horas
+  ) |>
+  pivot_wider(
+    names_from = periodo,
+    values_from = horas,
+    names_prefix = "P",
+    values_fill = 0
+  )
+
+stopifnot(
+  nrow(matriz_individual) == 39,
+  nrow(matriz_documental) == 40,
+  nrow(cartografia_individual) == 39,
+  sum(tabla_anios$horas_totales) == h_total,
+  sum(tabla_periodos$horas) == h_total,
+  sum(tabla_anio_area$horas) == h_total,
+  sum(tabla_periodo_area$horas) == h_total,
+  sum(tabla_periodo_campo$horas) == h_total,
+  sum(tabla_periodos$espacios_activos) == 46,
+  sum(is.na(matriz_documental$horas_totales)) == 1
+)
+```
+
+
+
+```{r}
+#| label: parametros-cre
+#| include: false
+
+# ============================================================
+# PARÁMETROS NORMATIVOS Y ESCENARIOS DE REFERENCIA
+# Res. ME 2598/2023, Res. SE-MCH 556/2025 y Res. CS 132/2025.
+# ============================================================
+
+horas_por_credito <- 25
+creditos_minimos <- 240
+creditos_maximos <- creditos_minimos * 1.25
+horas_minimas <- 2100
+horas_margen <- horas_minimas * 1.25
+semanas_periodo <- 15
+n_periodos <- 8
+semanas_carrera <- n_periodos * semanas_periodo
+
+escenarios <- tibble(
+  escenario = c(
+    "Plan vigente",
+    "Escenario con margen del 25 %",
+    "Escenario mínimo"
+  ),
+  horas = c(h_total, horas_margen, horas_minimas)
+) |>
+  mutate(
+    hsem = horas / semanas_carrera,
+    cre_por_factor = horas / horas_por_credito,
+    factor_240 = creditos_minimos * horas_por_credito / horas,
+    factor_300 = creditos_maximos * horas_por_credito / horas,
+    distancia = h_total - horas,
+    escenario = factor(escenario, levels = escenario)
+  )
+
+dato_escenario <- function(nombre, variable) {
+  escenarios[[variable]][escenarios$escenario == nombre]
+}
+
+hsem_actual <- h_total / semanas_carrera
+hsem_minimo <- horas_minimas / semanas_carrera
+hsem_margen <- horas_margen / semanas_carrera
+
+# Colores de referencia (no se usan para áreas)
+color_plan <- verde_principal
+color_referencia <- verde_profundo
+color_neutro <- "#C9D3D8"
+
+# ============================================================
+# FUNCIONES AUXILIARES PARA EL TEXTO
+# ============================================================
+
+f0 <- function(x) formatC(round(x), format = "d", big.mark = "")
+f1 <- function(x) formato_numero(x, 1)
+f2 <- function(x) formato_numero(x, 2)
+
+enumerar <- function(x) {
+  if (length(x) <= 1) return(x)
+  paste0(paste(head(x, -1), collapse = ", "), " y ", tail(x, 1))
+}
+
+nombre_periodo <- function(periodo) {
+  anio <- (periodo - 1) %/% 2 + 1
+  cuatrimestre <- (periodo - 1) %% 2 + 1
+  paste0(
+    c("primer", "segundo")[cuatrimestre],
+    " cuatrimestre de ",
+    c("primer", "segundo", "tercer", "cuarto")[anio],
+    " año"
+  )
+}
+
+dato_area <- function(area, variable) {
+  tabla_areas[[variable]][tabla_areas$area_corta == area]
+}
+
+dato_campo <- function(campo, variable) {
+  tabla_campos[[variable]][tabla_campos$campo == campo]
+}
+
+mayor_menor <- function(x) if (x >= 1) "mayor" else "menor"
+
+campo_disciplinar <- "Formación Disciplinar Específica"
+campo_gpp <- "Formación General, Pedagógica y de la Práctica"
+campo_libre <- "Horas de Asignación Libre"
+
+stopifnot(
+  near(hsem_actual, mean(tabla_periodos$ihsm_total)),
+  all(c(campo_disciplinar, campo_gpp, campo_libre) %in% tabla_campos$campo)
+)
+```
+
+Los resultados se organizan en cinco preguntas. Las cuatro primeras
+caracterizan la organización temporal del plan vigente: su magnitud, su
+composición formativa, su distribución a lo largo de la carrera y la
+organización semanal de la cursada. La quinta examina su expresión en
+créditos. Cada pregunta se acompaña de una figura y de su
+interpretación; los indicadores técnicos y las tablas completas se
+reúnen en el [Anexo técnico].
+
+```{=html}
+<style>
+.callout.cre {
+  border-left: 5px solid #246F68 !important;
+  background-color: #EAF3F0 !important;
+  border-radius: 6px;
+}
+.callout.cre .callout-header {
+  background-color: transparent !important;
+}
+.callout.cre .callout-title-container {
+  color: #183B36;
+  font-weight: 700;
+}
+</style>
+```
+
+## ¿Cuánto tiempo prescribe el plan?
+
+```{r}
+#| label: panel-punto-de-partida
+#| echo: false
+
+panel_indicadores(
+  tarjeta_indicador(
+    "Carga total",
+    paste0(f0(h_total), " h"),
+    "Horas reloj de interacción pedagógica"
+  ),
+  tarjeta_indicador(
+    "Carga semanal media",
+    paste0(f1(hsem_actual), " h"),
+    "Por semana, en cada cuatrimestre"
+  ),
+  tarjeta_indicador(
+    "Espacios curriculares",
+    n_total,
+    paste0(
+      sum(plan_mdi$regimen == "Cuatrimestral"), " cuatrimestrales y ",
+      sum(plan_mdi$regimen == "Anual"), " anuales"
+    )
+  ),
+  tarjeta_indicador(
+    "Distancia al escenario mínimo",
+    paste0(f0(dato_escenario("Escenario mínimo", "distancia")), " h"),
+    "Respecto de 2100 h",
+    fondo = "#DCE9E5",
+    color = verde_profundo
+  )
+)
+```
+
+```{r}
+#| label: fig-carga-escenarios
+#| fig-cap: "Carga horaria del plan vigente frente a los escenarios de referencia (A) y distribución de las cargas horarias individuales según el régimen de cursada (B)."
+#| fig-width: 10
+#| fig-height: 8
+#| code-summary: "Ver código de la figura"
+
+panel_escenarios <- escenarios |>
+  mutate(
+    tipo = if_else(escenario == "Plan vigente", "Plan", "Escenario"),
+    etiqueta = paste0(f0(horas), " h  ·  ", f1(hsem), " h/sem"),
+    escenario = factor(escenario, levels = rev(levels(escenario)))
+  ) |>
+  ggplot(aes(x = horas, y = escenario, fill = tipo)) +
+  geom_col(width = 0.6) +
+  geom_text(
+    aes(label = etiqueta),
+    hjust = -0.05,
+    size = 4,
+    fontface = "bold",
+    color = verde_profundo
+  ) +
+  scale_fill_manual(
+    values = c("Plan" = color_plan, "Escenario" = color_neutro),
+    guide = "none"
+  ) +
+  scale_x_continuous(
+    breaks = seq(0, 3500, 500),
+    labels = label_number(big.mark = ""),
+    expand = expansion(mult = c(0, 0.42))
+  ) +
+  labs(title = "Plan vigente y escenarios de referencia", x = "Horas reloj", y = NULL) +
+  tema_curricular() +
+  theme(panel.grid.major.y = element_blank())
+
+datos_magnitudes <- plan_mdi |>
+  count(horas_totales, regimen, name = "espacios") |>
+  mutate(regimen = factor(regimen, levels = c("Anual", "Cuatrimestral")))
+
+panel_magnitudes <- ggplot(
+  datos_magnitudes,
+  aes(x = factor(horas_totales), y = espacios, fill = regimen)
+) +
+  geom_col(width = 0.62) +
+  geom_text(
+    data = tabla_frecuencias,
+    aes(x = factor(horas_totales), y = frecuencia, label = frecuencia),
+    inherit.aes = FALSE,
+    vjust = -0.5,
+    fontface = "bold",
+    color = verde_profundo,
+    size = 4
+  ) +
+  scale_fill_manual(
+    values = paleta_regimenes,
+    breaks = c("Cuatrimestral", "Anual"),
+    labels = c("Cuatrimestral", "Anual")
+  ) +
+  scale_y_continuous(breaks = breaks_width(3), expand = expansion(mult = c(0, 0.15))) +
+  labs(title = "Cargas horarias individuales", x = "Carga horaria del espacio (h)", y = "Espacios") +
+  tema_curricular() +
+  theme(panel.grid.major.x = element_blank())
+
+figura_carga <- (panel_escenarios / panel_magnitudes) +
+  plot_layout(heights = c(1, 1.3)) +
+  plot_annotation(tag_levels = "A")
+
+figura_carga
+```
+
+```{r}
+#| label: datos-lectura-magnitud
+#| include: false
+
+mas_frecuentes <- tabla_frecuencias |>
+  slice_max(frecuencia, n = 2, with_ties = FALSE) |>
+  arrange(horas_totales)
+
+espacios_maximos <- matriz_individual |>
+  filter(horas_totales == max(horas_totales))
+
+texto_regimen_maximos <- if (all(espacios_maximos$regimen == "Anual")) {
+  if (nrow(espacios_maximos) == 2) ", ambos anuales," else ", de régimen anual,"
+} else {
+  ""
+}
+```
+
+El plan vigente prescribe `r f0(h_total)` horas de interacción
+pedagógica, que equivalen en promedio a `r f1(hsem_actual)` horas
+semanales en cada cuatrimestre. Frente a los escenarios de referencia,
+la carga vigente se ubica `r f0(dato_escenario("Escenario mínimo", "distancia"))`
+horas por encima del escenario mínimo
+(`r f1(100 * dato_escenario("Escenario mínimo", "distancia") / h_total)` %
+de su carga) y `r f0(dato_escenario("Escenario con margen del 25 %", "distancia"))`
+horas por encima del escenario con margen del 25 %. En la semana de
+cursada, esas distancias equivalen a
+`r f1(hsem_actual - hsem_minimo)` y
+`r f1(hsem_actual - hsem_margen)` horas, respectivamente.
+
+Esa carga se reparte en `r n_total` espacios curriculares de magnitudes
+muy distintas, que van de `r f0(min(cargas_horarias))` a
+`r f0(max(cargas_horarias))` horas. Las cargas de
+`r enumerar(paste0(f0(mas_frecuentes$horas_totales), " h"))` son las más
+frecuentes y reúnen el `r f1(sum(mas_frecuentes$porcentaje))` % de los
+espacios. En el otro extremo, los espacios
+`r enumerar(espacios_maximos$asignatura)``r texto_regimen_maximos` concentran el
+`r f1(sum(espacios_maximos$participacion_plan))` % de la carga del plan.
+
+::: {.callout-note .cre appearance="simple" icon=false}
+## En vista de la expresión en CRE
+
+La distancia entre el plan vigente y cada escenario de referencia
+constituye el punto de partida de la adecuación. Esa distancia puede
+expresarse en horas totales o en horas semanales, y su relación con los
+créditos depende del trabajo autónomo que se reconozca (véase la
+quinta pregunta).
+:::
+
+## ¿Cómo se reparte el tiempo entre campos y áreas de formación? {#sec-reparto}
+
+```{r}
+#| label: fig-reparto-campos
+#| fig-cap: "Distribución de la carga horaria por áreas de formación, agrupadas según el campo al que pertenecen."
+#| fig-width: 10
+#| fig-height: 5.5
+#| code-summary: "Ver código de la figura"
+
+datos_reparto <- tabla_areas |>
+  left_join(plan_mdi |> distinct(area_corta, campo), by = "area_corta") |>
+  mutate(
+    campo_corto = case_when(
+      campo == campo_disciplinar ~ "Disciplinar\nespecífica",
+      campo == campo_gpp ~ "General,\npedagógica\ny práctica",
+      TRUE ~ "Asignación\nlibre"
+    ),
+    campo_corto = factor(
+      campo_corto,
+      levels = c("Disciplinar\nespecífica", "General,\npedagógica\ny práctica", "Asignación\nlibre")
+    ),
+    area_corta = fct_reorder(area_corta, horas_totales),
+    etiqueta = paste0(
+      f0(horas_totales), " h (", f1(porcentaje_horas), " %) · ",
+      n_espacios, if_else(n_espacios == 1, " espacio", " espacios")
+    )
+  )
+
+figura_reparto <- ggplot(
+  datos_reparto,
+  aes(x = horas_totales, y = area_corta, fill = area_corta)
+) +
+  geom_col(width = 0.65) +
+  geom_text(aes(label = etiqueta), hjust = -0.04, size = 3.6, color = gris_texto) +
+  facet_grid(rows = vars(campo_corto), scales = "free_y", space = "free_y", switch = "y") +
+  scale_fill_manual(values = paleta_areas, guide = "none") +
+  scale_x_continuous(labels = label_number(big.mark = ""), expand = expansion(mult = c(0, 0.55))) +
+  labs(x = "Horas reloj", y = NULL) +
+  tema_curricular() +
+  theme(
+    panel.grid.major.y = element_blank(),
+    strip.placement = "outside",
+    strip.text.y.left = element_text(angle = 0, hjust = 1),
+    panel.spacing.y = grid::unit(0.8, "lines")
+  )
+
+figura_reparto
+```
+
+La mayor parte del tiempo de formación se destina a los contenidos
+disciplinares. La Formación Disciplinar Específica reúne
+`r f0(dato_campo(campo_disciplinar, "horas_totales"))` horas, el
+`r f1(dato_campo(campo_disciplinar, "porcentaje_horas"))` % del plan, y
+dentro de ella la Formación Específica en Ciencias Biológicas es el área
+con más horas de toda la carrera
+(`r f0(dato_area("Específica en Ciencias Biológicas", "horas_totales"))` h).
+La Formación Básica en Ciencias aporta
+`r f0(dato_area("Básica en Ciencias", "horas_totales"))` horas.
+
+La formación general, pedagógica y práctica ocupa
+`r f0(dato_campo(campo_gpp, "horas_totales"))` horas
+(`r f1(dato_campo(campo_gpp, "porcentaje_horas"))` %), pero sus tres
+áreas se organizan de manera muy distinta. La Práctica Profesional
+Docente se concentra en pocos espacios
+(`r dato_area("Práctica Profesional Docente", "n_espacios")`) de mucha
+carga, que acompañan al estudiante a lo largo de la carrera. La
+Formación General y la Pedagógica, en cambio, se reparten en varios
+espacios más breves, de `r f0(dato_area("General", "media_horas"))` y
+`r f0(dato_area("Pedagógica", "media_horas"))` horas en promedio. Las
+Horas de Asignación Libre corresponden a un único espacio de
+`r f0(dato_area("Asignación Libre", "horas_totales"))` horas.
+
+### Duración e intensidad de las áreas
+
+```{r}
+#| label: fig-duracion-intensidad
+#| fig-cap: "Relación entre las horas semanales y la carga total de cada espacio curricular. Las líneas indican las combinaciones posibles para espacios cuatrimestrales (15 semanas) y anuales (30 semanas)."
+#| fig-width: 10
+#| fig-height: 6.5
+#| code-summary: "Ver código de la figura"
+
+umbral_carga_alta <- 120
+
+set.seed(2026)
+datos_espacios <- matriz_individual |>
+  mutate(
+    x = intensidad_semanal + runif(n(), -0.14, 0.14),
+    y = horas_totales + runif(n(), -3, 3),
+    etiqueta = if_else(horas_totales >= umbral_carga_alta, asignatura, NA_character_),
+    area_corta = factor(area_corta, levels = orden_areas)
+  )
+
+maximo_hsem <- max(matriz_individual$intensidad_semanal) + 1
+
+figura_espacios <- ggplot(datos_espacios, aes(x = x, y = y)) +
+  geom_abline(slope = c(15, 30), intercept = 0, linetype = "dashed",
+              color = gris_secundario, linewidth = 0.5) +
+  annotate("text", x = maximo_hsem - 0.2, y = 15 * (maximo_hsem - 0.2),
+           label = "Cuatrimestrales (15 semanas)", hjust = 1, vjust = -0.6,
+           size = 3.3, color = gris_secundario) +
+  annotate("text", x = 240 / 30 - 0.1, y = 240, label = "Anuales (30 semanas)",
+           hjust = 1, vjust = -0.6, size = 3.3, color = gris_secundario) +
+  geom_point(aes(color = area_corta, shape = regimen), size = 3.6, alpha = 0.9) +
+  geom_text_repel(aes(label = etiqueta), size = 3.3, color = verde_profundo,
+                  min.segment.length = 0, box.padding = 0.5, seed = 2026, na.rm = TRUE) +
+  scale_color_manual(values = paleta_areas, drop = FALSE) +
+  scale_shape_manual(values = c("Cuatrimestral" = 16, "Anual" = 17)) +
+  scale_x_continuous(breaks = 1:ceiling(maximo_hsem), limits = c(1, maximo_hsem)) +
+  scale_y_continuous(breaks = breaks_width(30), limits = c(0, 250)) +
+  labs(x = "Horas semanales del espacio", y = "Carga horaria total (h)") +
+  tema_curricular() +
+  guides(color = guide_legend(ncol = 3, order = 1), shape = guide_legend(order = 2))
+
+figura_espacios
+```
+
+```{r}
+#| label: datos-lectura-areas
+#| include: false
+
+practica <- tabla_areas |> filter(area_corta == "Práctica Profesional Docente")
+especifica <- tabla_areas |> filter(area_corta == "Específica en Ciencias Biológicas")
+
+texto_duracion <- function(dr) if (dr < 1) "más breves" else "más extensos"
+texto_intensidad_area <- function(ir) if (ir > 1) "más intensos" else "menos intensos"
+
+espacios_grandes <- matriz_individual |>
+  filter(horas_totales >= umbral_carga_alta) |>
+  arrange(desc(horas_totales))
+```
+
+Cada punto representa un espacio curricular: los círculos son materias
+cuatrimestrales y los triángulos, anuales. Unos y otros se alinean
+sobre dos rectas distintas, porque con las mismas horas por semana una
+materia anual suma el doble de horas que una cuatrimestral. Por eso, la
+carga total de un espacio no indica por sí sola cuánto pesa en la semana
+del estudiante.
+
+Esta diferencia se observa también en el nivel de las áreas. La
+Práctica Profesional Docente tiene una carga media por espacio
+`r mayor_menor(practica$ichr)` que la del conjunto (índice de carga
+horaria relativa, ICHR = `r f2(practica$ichr)`), que se explica por su
+duración (duración relativa, DR = `r f2(practica$duracion_relativa)`) y
+no por su intensidad semanal, `r mayor_menor(practica$intensidad_relativa)`
+que la del conjunto (intensidad relativa,
+IR = `r f2(practica$intensidad_relativa)`). El cálculo de estos índices
+se detalla en la @sec-nota-perfiles. La Formación
+Específica en Ciencias Biológicas, en cambio, alcanza una carga media
+cercana a la del conjunto (ICHR = `r f2(especifica$ichr)`) con espacios
+`r texto_duracion(especifica$duracion_relativa)`
+(DR = `r f2(especifica$duracion_relativa)`) y
+`r texto_intensidad_area(especifica$intensidad_relativa)`
+(IR = `r f2(especifica$intensidad_relativa)`).
+
+::: {.callout-note collapse="true" appearance="simple" icon=false}
+## Ver los espacios de mayor carga horaria
+
+```{r}
+#| label: tbl-espacios-mayor-carga
+#| tbl-cap: "Espacios curriculares de mayor carga horaria."
+#| code-summary: "Ver código de la tabla"
+
+espacios_grandes |>
+  select(asignatura, anio, regimen, area_corta, intensidad_semanal, horas_totales, participacion_plan) |>
+  gt() |>
+  cols_label(
+    asignatura = "Espacio curricular", anio = "Año", regimen = "Régimen",
+    area_corta = "Área", intensidad_semanal = "h/semana",
+    horas_totales = "Horas", participacion_plan = "% del plan"
+  ) |>
+  fmt_number(columns = c(intensidad_semanal, participacion_plan), decimals = 1, dec_mark = ",") |>
+  estilo_tabla_curricular() |>
+  tab_source_note(source_note = paste0("Espacios con ", umbral_carga_alta, " h o más. Fuente: elaboración propia."))
+```
+:::
+
+::: {.callout-note .cre appearance="simple" icon=false}
+## En vista de la expresión en CRE
+
+Los créditos de un espacio dependen de su carga total y no de cómo se
+distribuye en el calendario. Para un mismo factor, un espacio
+cuatrimestral de 90 h y uno anual de 90 h se expresan con los mismos
+créditos, aunque su presencia en la semana del estudiante sea
+diferente.
+:::
+
+## ¿Cómo se distribuye la carga a lo largo de la carrera?
+
+```{r}
+#| label: fig-distribucion-carrera
+#| fig-cap: "Carga horaria de cada año académico según áreas de formación."
+#| fig-width: 10
+#| fig-height: 6
+#| code-summary: "Ver código de la figura"
+
+figura_carrera <- tabla_anio_area |>
+  mutate(area_corta = factor(area_corta, levels = orden_areas)) |>
+  ggplot(aes(x = factor(anio), y = horas, fill = area_corta)) +
+  geom_col(width = 0.62) +
+  geom_text(
+    aes(label = if_else(horas >= 90, f0(horas), "")),
+    position = position_stack(vjust = 0.5),
+    color = "white", size = 3.5, fontface = "bold"
+  ) +
+  geom_text(
+    data = tabla_anios,
+    aes(x = factor(anio), y = horas_totales, label = paste0(f0(horas_totales), " h")),
+    inherit.aes = FALSE, vjust = -0.6, color = verde_profundo, fontface = "bold", size = 4
+  ) +
+  scale_fill_manual(values = paleta_areas, drop = FALSE) +
+  scale_x_discrete(labels = paste0(1:4, ".º año")) +
+  scale_y_continuous(
+    breaks = breaks_width(200),
+    labels = label_number(big.mark = ""),
+    expand = expansion(mult = c(0, 0.1))
+  ) +
+  labs(x = NULL, y = "Horas reloj") +
+  tema_curricular() +
+  guides(fill = guide_legend(ncol = 3)) +
+  theme(panel.grid.major.x = element_blank())
+
+figura_carrera
+```
+
+```{r}
+#| label: datos-lectura-carrera
+#| include: false
+
+anio_mayor <- tabla_anios$anio[which.max(tabla_anios$horas_totales)]
+anio_menor <- tabla_anios$anio[which.min(tabla_anios$horas_totales)]
+
+horas_basica_inicial <- tabla_anio_area |>
+  filter(area_corta == "Básica en Ciencias", anio <= 2) |>
+  pull(horas) |>
+  sum()
+
+practica_por_anio <- tabla_anio_area |>
+  filter(area_corta == "Práctica Profesional Docente") |>
+  arrange(anio) |>
+  pull(horas)
+
+horas_cuarto <- tabla_anios$horas_totales[tabla_anios$anio == 4]
+
+horas_cuarto_practica_libre <- tabla_anio_area |>
+  filter(anio == 4, area_corta %in% c("Práctica Profesional Docente", "Asignación Libre")) |>
+  pull(horas) |>
+  sum()
+```
+
+Los cuatro años tienen una carga parecida: entre el más cargado
+(`r anio_mayor`.º año, `r f0(max(tabla_anios$horas_totales))` h) y el
+menos cargado (`r anio_menor`.º año,
+`r f0(min(tabla_anios$horas_totales))` h) hay
+`r f0(diff(range(tabla_anios$horas_totales)))` horas de diferencia. Lo
+que cambia de un año a otro no es cuánto se cursa, sino qué se cursa.
+La Formación Básica en Ciencias se concentra en los dos primeros años,
+que reúnen el
+`r f0(100 * horas_basica_inicial / dato_area("Básica en Ciencias", "horas_totales"))` %
+de sus horas. La Práctica Profesional Docente, en cambio, crece año a
+año (`r enumerar(paste0(f0(practica_por_anio), " h"))`), y en cuarto
+año, junto con las Horas de Asignación Libre, ocupa el
+`r f0(100 * horas_cuarto_practica_libre / horas_cuarto)` % de la carga.
+
+::: {.callout-note collapse="true" appearance="simple" icon=false}
+## Ver el mapa de los espacios curriculares
+
+El mapa ubica cada espacio curricular en la trayectoria. La longitud de
+cada barra indica su duración (un cuatrimestre o un año) y la etiqueta,
+su carga horaria total.
+
+```{r}
+#| label: fig-mapa-espacios
+#| fig-cap: "Ubicación, duración y carga horaria de cada espacio curricular a lo largo de la carrera."
+#| fig-width: 12
+#| fig-height: 13
+#| code-summary: "Ver código del mapa"
+
+datos_mapa <- cartografia_individual |>
+  mutate(orden_id = suppressWarnings(as.integer(id))) |>
+  arrange(anio, periodo_inicio, orden_id) |>
+  mutate(
+    etiqueta = factor(asignatura, levels = rev(unique(asignatura))),
+    centro = (periodo_inicio + periodo_fin) / 2,
+    etiqueta_horas = paste0(horas_totales, " h")
+  )
+
+figura_mapa <- ggplot(datos_mapa, aes(y = etiqueta, color = area_corta)) +
+  geom_vline(xintercept = c(2.5, 4.5, 6.5), color = gris_secundario,
+             linetype = "dashed", linewidth = 0.4) +
+  geom_segment(aes(x = periodo_inicio - 0.43, xend = periodo_fin + 0.43, yend = etiqueta),
+               linewidth = 6.5, lineend = "butt") +
+  geom_text(aes(x = centro, label = etiqueta_horas), color = "white", size = 3, fontface = "bold") +
+  scale_color_manual(values = paleta_areas, drop = FALSE) +
+  scale_x_continuous(breaks = 1:8, labels = etiquetas_periodos, limits = c(0.5, 8.5),
+                     expand = expansion(mult = 0), position = "top") +
+  labs(x = NULL, y = NULL) +
+  tema_curricular() +
+  guides(color = guide_legend(ncol = 3, override.aes = list(linewidth = 4))) +
+  theme(axis.text.y = element_text(size = 8.5), panel.grid.major.y = element_blank())
+
+figura_mapa
+```
+:::
+
+## ¿Cómo se organiza la semana de cursada?
+
+```{r}
+#| label: fig-semana-estudiante
+#| fig-cap: "Horas semanales por cuatrimestre según áreas de formación (A) y número de espacios curriculares que se cursan simultáneamente (B). Las líneas indican la carga semanal media que corresponde a cada escenario de referencia."
+#| fig-width: 11
+#| fig-height: 8
+#| code-summary: "Ver código de la figura"
+
+datos_semana <- tabla_periodo_area |>
+  mutate(hsem = horas / semanas_periodo, area_corta = factor(area_corta, levels = orden_areas))
+
+panel_horas_semana <- ggplot(datos_semana, aes(x = periodo, y = hsem, fill = area_corta)) +
+  geom_col(width = 0.62) +
+  geom_text(
+    data = tabla_periodos,
+    aes(x = periodo, y = ihsm_total, label = f0(ihsm_total)),
+    inherit.aes = FALSE, vjust = -0.6, fontface = "bold", color = verde_profundo, size = 4
+  ) +
+  geom_hline(yintercept = c(hsem_minimo, hsem_margen), linetype = c("dashed", "dotted"),
+             color = color_referencia, linewidth = 0.7) +
+  annotate(
+    "label", x = 8.55, y = c(hsem_minimo, hsem_margen),
+    label = c(
+      paste0("Escenario mínimo:\n", f1(hsem_minimo), " h/sem"),
+      paste0("Margen del 25 %:\n", f1(hsem_margen), " h/sem")
+    ),
+    hjust = 0, size = 3.1, color = color_referencia, fill = "white", label.size = 0,
+    lineheight = 0.9
+  ) +
+  scale_fill_manual(values = paleta_areas, drop = FALSE) +
+  scale_x_continuous(breaks = 1:8, labels = etiquetas_periodos, expand = expansion(add = c(0.5, 2.4))) +
+  scale_y_continuous(breaks = breaks_width(5), expand = expansion(mult = c(0, 0.12))) +
+  labs(title = "Horas semanales", x = NULL, y = "Horas por semana") +
+  tema_curricular() +
+  guides(fill = guide_legend(ncol = 3)) +
+  theme(panel.grid.major.x = element_blank())
+
+datos_materias <- tabla_periodos |>
+  select(periodo, espacios_cuatrimestrales, espacios_anuales) |>
+  pivot_longer(cols = -periodo, names_to = "regimen", values_to = "espacios") |>
+  mutate(
+    regimen = recode(regimen, espacios_cuatrimestrales = "Cuatrimestral", espacios_anuales = "Anual"),
+    regimen = factor(regimen, levels = c("Anual", "Cuatrimestral"))
+  )
+
+panel_materias <- ggplot(datos_materias, aes(x = periodo, y = espacios, fill = regimen)) +
+  geom_col(width = 0.62) +
+  geom_text(
+    aes(label = if_else(espacios > 0, as.character(espacios), "")),
+    position = position_stack(vjust = 0.5), color = "white", fontface = "bold", size = 3.6
+  ) +
+  geom_text(
+    data = tabla_periodos,
+    aes(x = periodo, y = espacios_activos, label = espacios_activos),
+    inherit.aes = FALSE, vjust = -0.5, fontface = "bold", color = verde_profundo, size = 4
+  ) +
+  scale_fill_manual(
+    values = paleta_regimenes,
+    breaks = c("Cuatrimestral", "Anual"),
+    labels = c("Espacios cuatrimestrales", "Espacios anuales")
+  ) +
+  scale_x_continuous(breaks = 1:8, labels = etiquetas_periodos, expand = expansion(add = c(0.5, 2.4))) +
+  scale_y_continuous(breaks = 0:8, expand = expansion(mult = c(0, 0.15))) +
+  labs(title = "Espacios simultáneos", x = NULL, y = "Espacios activos") +
+  tema_curricular() +
+  theme(panel.grid.major.x = element_blank())
+
+figura_semana <- (panel_horas_semana / panel_materias) +
+  plot_layout(heights = c(1.5, 1)) +
+  plot_annotation(tag_levels = "A")
+
+figura_semana
+```
+
+```{r}
+#| label: datos-lectura-semana
+#| include: false
+
+periodos_max <- tabla_periodos$periodo[tabla_periodos$ihsm_total == max(tabla_periodos$ihsm_total)]
+periodos_min <- tabla_periodos$periodo[tabla_periodos$ihsm_total == min(tabla_periodos$ihsm_total)]
+
+moda_activos <- as.integer(names(which.max(table(tabla_periodos$espacios_activos))))
+periodos_atipicos <- tabla_periodos |> filter(espacios_activos != moda_activos)
+
+texto_extremos <- paste0(
+  if (length(periodos_max) > 1) "los de mayor carga son " else "el de mayor carga es ",
+  enumerar(paste("el", nombre_periodo(periodos_max))),
+  if (length(periodos_min) > 1) ", y los de menor carga, " else ", y el de menor carga, ",
+  enumerar(paste("el", nombre_periodo(periodos_min)))
+)
+
+intensidad_resto <- mean(
+  tabla_periodos$intensidad_por_espacio[tabla_periodos$espacios_activos == moda_activos]
+)
+
+texto_atipicos <- if (nrow(periodos_atipicos) > 0) {
+  paste0(
+    "La excepción es el ", enumerar(nombre_periodo(periodos_atipicos$periodo)),
+    ", con ", enumerar(as.character(periodos_atipicos$espacios_activos)),
+    " espacios: allí cada uno ocupa más horas por semana (",
+    f2(max(periodos_atipicos$intensidad_por_espacio)), " h en promedio, frente a ",
+    f2(intensidad_resto), " h en el resto de los cuatrimestres)."
+  )
+} else {
+  ""
+}
+
+# Cuatrimestres con igual carga y distinta composición
+periodos_iguales <- tabla_periodos |>
+  filter(ihsm_total == max(ihsm_total)) |>
+  arrange(porcentaje_anual)
+
+texto_composicion <- if (nrow(periodos_iguales) >= 2) {
+  p1 <- periodos_iguales[1, ]
+  p2 <- periodos_iguales[nrow(periodos_iguales), ]
+  paste0(
+    "Con la misma carga semanal, la composición difiere: en el ",
+    nombre_periodo(p1$periodo), " los espacios cuatrimestrales aportan ",
+    f0(p1$ihsm_cuatrimestral), " de las ", f0(p1$ihsm_total),
+    " horas, mientras que en el ", nombre_periodo(p2$periodo),
+    " los espacios anuales aportan ", f0(p2$ihsm_anual), " de las ",
+    f0(p2$ihsm_total), "."
+  )
+} else {
+  ""
+}
+```
+
+La parte superior del gráfico muestra cuántas horas por semana cursa un
+estudiante en cada cuatrimestre. La carga va de
+`r f0(min(tabla_periodos$ihsm_total))` a
+`r f0(max(tabla_periodos$ihsm_total))` horas semanales, y
+`r texto_extremos`. `r texto_composicion` Los colores permiten ver,
+además, que la semana combina siempre formación disciplinar y formación
+docente: la Práctica está presente en todos los cuatrimestres y gana
+peso hacia el final de la carrera.
+
+La parte inferior muestra que en la mayoría de los cuatrimestres se
+cursan `r moda_activos` espacios a la vez. `r texto_atipicos` Los
+espacios anuales, en gris claro, acompañan los dos cuatrimestres de su
+año y ocupan una porción estable de la semana.
+
+::: {.callout-note .cre appearance="simple" icon=false}
+## En vista de la expresión en CRE
+
+La hora semanal permite traducir los escenarios a la experiencia de
+cursada. Frente a las `r f1(hsem_actual)` horas semanales actuales, el
+escenario con margen del 25 % equivale en promedio a
+`r f1(hsem_margen)` horas, y el escenario mínimo, a `r f1(hsem_minimo)`.
+Cada hora semanal de un espacio cuatrimestral equivale a 15 horas
+totales, y en un espacio anual, a 30.
+:::
+
+## ¿Cómo se expresa el plan en CRE?
+
+Los créditos se calculan sobre el trabajo total del estudiante, que
+resulta de multiplicar las horas de interacción pedagógica por el
+factor de trabajo total. Como se señaló en la metodología, ese factor
+corresponde al **promedio ponderado del plan**: cada espacio puede tener
+un factor distinto, y lo que determina los créditos totales es el
+promedio ponderado por las horas de cada espacio.
+
+### Créditos del plan completo
+
+```{r}
+#| label: tbl-ventanas-factor
+#| tbl-cap: "Factor de trabajo total con el que el plan vigente y cada escenario de referencia alcanzan 240 y 300 CRE."
+#| code-summary: "Ver código de la tabla"
+
+escenarios |>
+  select(escenario, horas, hsem, cre_por_factor, factor_240, factor_300) |>
+  gt() |>
+  cols_label(
+    escenario = "Escenario",
+    horas = "Horas",
+    hsem = "h/semana",
+    cre_por_factor = "CRE por punto de factor",
+    factor_240 = "Factor para 240 CRE",
+    factor_300 = "Factor para 300 CRE"
+  ) |>
+  tab_spanner(label = "Ventana de factor", columns = c(factor_240, factor_300)) |>
+  fmt_number(columns = horas, decimals = 0, use_seps = FALSE) |>
+  fmt_number(columns = c(hsem, cre_por_factor), decimals = 1, dec_mark = ",") |>
+  fmt_number(columns = c(factor_240, factor_300), decimals = 2, dec_mark = ",") |>
+  estilo_tabla_curricular() |>
+  tab_source_note(
+    source_note = paste(
+      "CRE = horas × factor / 25. El factor es el promedio ponderado del plan.",
+      "Fuente: elaboración propia."
+    )
+  )
+```
+
+```{r}
+#| label: fig-ventanas-factor
+#| fig-cap: "Combinaciones de horas de interacción pedagógica y factor de trabajo total compatibles con la banda de 240 a 300 CRE. Los segmentos indican la ventana de factor de cada escenario."
+#| fig-width: 10
+#| fig-height: 6
+#| code-summary: "Ver código de la figura"
+
+curva_banda <- tibble(factor = seq(1.5, 4, by = 0.01)) |>
+  mutate(
+    inferior = pmax(horas_minimas, creditos_minimos * horas_por_credito / factor),
+    superior = creditos_maximos * horas_por_credito / factor
+  ) |>
+  filter(inferior <= superior)
+
+extremos_ventanas <- escenarios |>
+  select(escenario, horas, factor_240, factor_300) |>
+  pivot_longer(starts_with("factor_"), names_to = "limite", values_to = "factor")
+
+figura_ventanas <- ggplot() +
+  geom_ribbon(
+    data = curva_banda,
+    aes(x = factor, ymin = inferior, ymax = superior),
+    fill = verde_claro, color = verde_intermedio
+  ) +
+  geom_hline(
+    data = escenarios, aes(yintercept = horas),
+    color = gris_secundario, linetype = "dashed", linewidth = 0.5
+  ) +
+  geom_segment(
+    data = escenarios,
+    aes(x = factor_240, xend = factor_300, y = horas, yend = horas),
+    color = verde_profundo, linewidth = 2.2
+  ) +
+  geom_point(data = extremos_ventanas, aes(x = factor, y = horas), color = verde_profundo, size = 2.8) +
+  geom_text(
+    data = extremos_ventanas,
+    aes(x = factor, y = horas, label = f2(factor)),
+    vjust = -1, size = 3.4, color = verde_profundo, fontface = "bold"
+  ) +
+  annotate(
+    "label", x = 4.05, y = escenarios$horas,
+    label = paste0(escenarios$escenario, "\n", f0(escenarios$horas), " h"),
+    hjust = 0, size = 3.2, color = verde_profundo, fill = "white", label.size = 0, lineheight = 0.9
+  ) +
+  scale_x_continuous(
+    breaks = seq(1.5, 4, 0.5),
+    labels = label_number(accuracy = 0.1, decimal.mark = ","),
+    limits = c(1.5, 5.6),
+    expand = expansion(mult = 0)
+  ) +
+  scale_y_continuous(breaks = seq(1500, 4500, 500), labels = label_number(big.mark = ""),
+                     limits = c(1500, 4200)) +
+  labs(x = "Factor de trabajo total (promedio ponderado del plan)", y = "Horas de interacción pedagógica") +
+  tema_curricular()
+
+figura_ventanas
+```
+
+```{r}
+#| label: datos-lectura-ventanas
+#| include: false
+
+ventanas_consecutivas <- near(
+  dato_escenario("Escenario con margen del 25 %", "factor_300"),
+  dato_escenario("Escenario mínimo", "factor_240")
+)
+```
+
+La franja verde reúne todas las combinaciones de horas y factor que
+expresan el plan entre 240 y 300 CRE. Cada escenario cruza la franja en
+un tramo propio, su **ventana de factor**: el plan vigente alcanza la
+banda con factores de entre `r f2(dato_escenario("Plan vigente", "factor_240"))`
+y `r f2(dato_escenario("Plan vigente", "factor_300"))`; el escenario con
+margen del 25 %, entre
+`r f2(dato_escenario("Escenario con margen del 25 %", "factor_240"))` y
+`r f2(dato_escenario("Escenario con margen del 25 %", "factor_300"))`; y
+el escenario mínimo, entre
+`r f2(dato_escenario("Escenario mínimo", "factor_240"))` y
+`r f2(dato_escenario("Escenario mínimo", "factor_300"))`.
+`r if (ventanas_consecutivas) "Las ventanas son consecutivas: la del escenario con margen del 25 % termina exactamente donde comienza la del escenario mínimo." else ""`
+
+La figura muestra una relación inversa: cuantas menos horas de
+interacción pedagógica tiene el plan, mayor es el trabajo autónomo que
+debe reconocerse para alcanzar los mismos créditos.
+
+### Créditos por año
+
+```{r}
+#| label: tbl-creditos-anio
+#| tbl-cap: "Créditos de cada año del plan vigente con los factores que delimitan su ventana."
+#| code-summary: "Ver código de la tabla"
+
+factor_vigente_240 <- dato_escenario("Plan vigente", "factor_240")
+factor_vigente_300 <- dato_escenario("Plan vigente", "factor_300")
+
+creditos_anio <- tabla_anios |>
+  select(anio, horas_totales) |>
+  mutate(
+    cre_240 = horas_totales * factor_vigente_240 / horas_por_credito,
+    cre_300 = horas_totales * factor_vigente_300 / horas_por_credito
+  )
+
+creditos_anio |>
+  mutate(anio = paste0(anio, ".º año")) |>
+  gt() |>
+  cols_label(
+    anio = "Año",
+    horas_totales = "Horas",
+    cre_240 = paste0("CRE (factor ", f2(factor_vigente_240), ")"),
+    cre_300 = paste0("CRE (factor ", f2(factor_vigente_300), ")")
+  ) |>
+  fmt_number(columns = horas_totales, decimals = 0, use_seps = FALSE) |>
+  fmt_number(columns = c(cre_240, cre_300), decimals = 1, dec_mark = ",") |>
+  grand_summary_rows(
+    columns = c(horas_totales, cre_240, cre_300),
+    fns = list(Total = ~ sum(.)),
+    fmt = ~ fmt_number(., decimals = 0, use_seps = FALSE)
+  ) |>
+  estilo_tabla_curricular() |>
+  tab_source_note(source_note = "Con 240 CRE en cuatro años, el promedio es de 60 CRE por año. Fuente: elaboración propia.")
+```
+
+Con el factor que lleva el plan vigente a 240 CRE, los años aportan
+entre `r f1(min(creditos_anio$cre_240))` y
+`r f1(max(creditos_anio$cre_240))` créditos, frente a los 60 que
+corresponden en promedio a cada año. Como los créditos son
+proporcionales a las horas, la distribución de los créditos entre años
+reproduce la de la carga horaria.
+
+### Créditos por espacio curricular
+
+La Resolución CS N.º 132/2025 dispone que cada espacio curricular se
+exprese en horas y en créditos. Con 25 horas por crédito, los créditos
+de un espacio resultan de multiplicar su carga horaria por su factor y
+dividir por 25. La tabla muestra cómo se expresan las cargas horarias
+vigentes con tres factores ilustrativos.
+
+```{r}
+#| label: tbl-creditos-magnitud
+#| tbl-cap: "Créditos de cada carga horaria vigente según tres factores de trabajo total ilustrativos."
+#| code-summary: "Ver código de la tabla"
+
+factores_ilustrativos <- c(2, 2.5, 3)
+
+creditos_magnitud <- tabla_frecuencias |>
+  select(horas_totales, frecuencia) |>
+  mutate(
+    cre_f2 = horas_totales * factores_ilustrativos[1] / horas_por_credito,
+    cre_f25 = horas_totales * factores_ilustrativos[2] / horas_por_credito,
+    cre_f3 = horas_totales * factores_ilustrativos[3] / horas_por_credito
+  )
+
+es_entero <- function(x) near(x, round(x))
+
+enteros_por_factor <- sapply(factores_ilustrativos, function(f) {
+  sum(es_entero(plan_mdi$horas_totales * f / horas_por_credito))
+})
+
+creditos_magnitud |>
+  gt() |>
+  cols_label(
+    horas_totales = "Carga horaria (h)",
+    frecuencia = "Espacios",
+    cre_f2 = "Factor 2",
+    cre_f25 = "Factor 2,5",
+    cre_f3 = "Factor 3"
+  ) |>
+  tab_spanner(label = "CRE del espacio", columns = starts_with("cre_")) |>
+  fmt_number(columns = starts_with("cre_"), decimals = 1, dec_mark = ",") |>
+  estilo_tabla_curricular() |>
+  tab_style(
+    style = list(cell_fill(color = verde_claro), cell_text(weight = "bold")),
+    locations = list(
+      cells_body(columns = cre_f2, rows = es_entero(cre_f2)),
+      cells_body(columns = cre_f25, rows = es_entero(cre_f25)),
+      cells_body(columns = cre_f3, rows = es_entero(cre_f3))
+    )
+  ) |>
+  tab_source_note(source_note = "Se resaltan los valores enteros. Fuente: elaboración propia.")
+```
+
+Solo algunas cargas horarias se expresan con un número entero de
+créditos. Con un factor de 2, lo hacen
+`r enteros_por_factor[1]` de los `r n_total` espacios; con 2,5,
+`r enteros_por_factor[2]`; y con 3, `r enteros_por_factor[3]`. Para que
+un espacio tenga créditos enteros, el producto de sus horas por el
+factor debe ser múltiplo de 25.
+
+El explorador permite consultar la carga, las horas semanales y los
+créditos de cada espacio con los mismos factores ilustrativos.
+
+```{r}
+#| label: explorador-curricular
+#| code-summary: "Ver código del explorador"
+
+reactable(
+  matriz_individual |>
+    mutate(
+      cre_f2 = horas_totales * 2 / horas_por_credito,
+      cre_f25 = horas_totales * 2.5 / horas_por_credito,
+      cre_f3 = horas_totales * 3 / horas_por_credito
+    ) |>
+    select(asignatura, anio, regimen, area_corta, horas_totales, intensidad_semanal,
+           cre_f2, cre_f25, cre_f3),
+  searchable = TRUE,
+  filterable = TRUE,
+  sortable = TRUE,
+  highlight = TRUE,
+  striped = TRUE,
+  defaultPageSize = 10,
+  showPageSizeOptions = TRUE,
+  pageSizeOptions = c(10, 20, 39),
+  defaultColDef = colDef(
+    headerStyle = list(background = verde_profundo, color = "white", fontWeight = "bold"),
+    minWidth = 70
+  ),
+  columns = list(
+    asignatura = colDef(name = "Espacio curricular", minWidth = 210),
+    anio = colDef(name = "Año", width = 60),
+    regimen = colDef(name = "Régimen", minWidth = 105),
+    area_corta = colDef(
+      name = "Área", minWidth = 165,
+      style = function(value) list(borderLeft = paste0("5px solid ", paleta_areas[[value]]))
+    ),
+    horas_totales = colDef(name = "Horas", width = 70),
+    intensidad_semanal = colDef(name = "h/sem", width = 70, cell = function(value) formato_numero(value, 1)),
+    cre_f2 = colDef(name = "CRE (f = 2)", width = 95, cell = function(value) formato_numero(value, 1)),
+    cre_f25 = colDef(name = "CRE (f = 2,5)", width = 105, cell = function(value) formato_numero(value, 1)),
+    cre_f3 = colDef(name = "CRE (f = 3)", width = 95, cell = function(value) formato_numero(value, 1))
+  ),
+  theme = reactableTheme(
+    color = gris_texto, borderColor = gris_borde, stripedColor = fondo_suave,
+    highlightColor = verde_claro, cellPadding = "8px", style = list(fontSize = "13px")
+  ),
+  language = reactableLang(
+    searchPlaceholder = "Buscar espacio curricular...",
+    filterPlaceholder = "Filtrar",
+    noData = "No se encontraron registros",
+    pageNext = "Siguiente",
+    pagePrevious = "Anterior"
+  )
+)
+```
+
+::: {.callout-note .cre appearance="simple" icon=false}
+## En vista de la expresión en CRE
+
+Los créditos del plan dependen de dos definiciones: la carga de
+interacción pedagógica y el trabajo autónomo reconocido. Cada escenario
+de referencia se corresponde con una ventana de factor distinta, y la
+expresión de cada espacio en créditos depende, además, de su carga
+horaria y del factor que se le asigne.
+:::
+
+# Alcances
+
+Los resultados describen el plan de estudios prescripto a partir de sus
+documentos. Las horas semanales y la distribución por cuatrimestres se
+calculan con las convenciones de duración establecidas en la
+metodología, por lo que no representan necesariamente los horarios
+efectivos de cursada. El Módulo Introductorio no se incluye en los
+cálculos porque su carga horaria no está especificada.
+
+Los créditos se estiman con 25 horas por crédito y con factores de
+trabajo total ilustrativos, entendidos como promedios ponderados del
+plan. El informe no estima el trabajo autónomo efectivo de los
+estudiantes ni la demanda de cada espacio.
+
+Los escenarios de referencia se presentan en pie de igualdad. El
+escenario con margen del 25 % corresponde a una opción de
+implementación prevista por la normativa, cuya adopción, al igual que
+la definición de los factores de trabajo total, corresponde a la
+institución. El informe no selecciona escenarios ni formula propuestas
+de modificación del plan.
+
+# Nota técnica: cálculo de los perfiles relativos {#sec-nota-perfiles}
+
+```{r}
+#| label: datos-nota-perfiles
+#| include: false
+
+area_ejemplo <- function(nombre) {
+  tabla_areas |> filter(area_corta == nombre)
+}
+
+ej_esp <- area_ejemplo("Específica en Ciencias Biológicas")
+ej_gen <- area_ejemplo("General")
+
+espacios_general <- matriz_individual |>
+  filter(area_corta == "General") |>
+  arrange(anio)
+
+n_cuatrimestrales <- sum(plan_mdi$regimen == "Cuatrimestral")
+n_anuales <- sum(plan_mdi$regimen == "Anual")
+
+areas_bajo_media <- tabla_areas |>
+  filter(ichr < 1) |>
+  arrange(ichr)
+
+texto_areas_bajo <- enumerar(paste0(
+  "la Formación ", areas_bajo_media$area_corta,
+  " (", f2(areas_bajo_media$ichr), ")"
+))
+```
+
+Esta nota explica, mediante dos ejemplos, cómo se calculan los
+perfiles relativos de las áreas de formación utilizados en la
+@sec-reparto y qué utilidad tienen para interpretar la carga horaria
+del plan vigente.
+
+## Siglas
+
+- **DR, duración relativa.** Compara la duración media, en semanas, de
+  los espacios de un área con la duración media de los espacios del plan.
+- **IR, intensidad relativa.** Compara la intensidad semanal del área,
+  ponderada por la duración de sus espacios, con la del conjunto
+  curricular.
+- **ICHR, índice de carga horaria relativa.** Compara la participación
+  del área en la carga horaria total con su participación en la cantidad
+  de espacios curriculares.
+
+En los tres casos, el valor 1 indica igualdad con el plan; los valores
+superiores a 1 indican valores mayores, y los inferiores, menores.
+
+Los tres índices se relacionan porque la carga de un espacio resulta de
+multiplicar su duración por sus horas semanales (por ejemplo, 15 semanas
+× 6 h = 90 h). Por lo tanto:
+
+$$
+ICHR = DR \times IR
+$$
+
+## Paso 1. Valores de referencia del plan
+
+| Dato | Cálculo | Valor |
+|---|---|---|
+| Espacios curriculares | — | `r n_total` |
+| Horas totales | — | `r f0(h_total)` h |
+| Semanas acumuladas | `r n_cuatrimestrales` × 15 + `r n_anuales` × 30 | `r f0(s_total)` semanas |
+| Duración media por espacio | `r f0(s_total)` / `r n_total` | `r f2(duracion_referencia)` semanas |
+| Intensidad del plan | `r f0(h_total)` / `r f0(s_total)` | `r f2(intensidad_referencia)` h por semana |
+
+: Valores de referencia del plan vigente. {#tbl-nota-referencia}
+
+Las semanas acumuladas resultan de sumar la duración de todos los
+espacios: 15 semanas por cada espacio cuatrimestral y 30 por cada anual.
+No corresponden a la duración cronológica de la carrera. La intensidad
+del plan se obtiene como cociente entre sumas y, por efecto de la
+ponderación, difiere de la media aritmética de las intensidades
+individuales (`r f2(mean(plan_mdi$intensidad_semanal))` h por semana).
+
+## Paso 2. Formación Específica en Ciencias Biológicas
+
+El área reúne `r ej_esp$n_espacios` espacios y
+`r f0(ej_esp$horas_totales)` horas, con una duración acumulada de
+`r f0(ej_esp$espacio_semanas)` semanas.
+
+| Componente | Área | Plan | Índice |
+|---|---|---|---|
+| Duración media | `r f0(ej_esp$espacio_semanas)` / `r ej_esp$n_espacios` = `r f2(ej_esp$duracion_media)` semanas | `r f2(duracion_referencia)` semanas | **DR** = `r f2(ej_esp$duracion_relativa)` |
+| Intensidad | `r f0(ej_esp$horas_totales)` / `r f0(ej_esp$espacio_semanas)` = `r f2(ej_esp$intensidad_ponderada)` h/sem | `r f2(intensidad_referencia)` h/sem | **IR** = `r f2(ej_esp$intensidad_relativa)` |
+| Participación | `r f2(ej_esp$porcentaje_horas)` % de las horas | `r f2(ej_esp$porcentaje_espacios)` % de los espacios | **ICHR** = `r f2(ej_esp$ichr)` |
+
+: Cálculo de los perfiles relativos de la Formación Específica en Ciencias Biológicas. {#tbl-nota-especifica}
+
+Comprobación: `r f2(ej_esp$duracion_relativa)` ×
+`r f2(ej_esp$intensidad_relativa)` = `r f2(ej_esp$ichr)`.
+
+## Paso 3. Formación General
+
+El área reúne `r ej_gen$n_espacios` espacios
+(`r enumerar(paste0(espacios_general$asignatura, " [", espacios_general$horas_totales, " h]"))`),
+con `r f0(ej_gen$horas_totales)` horas y una duración acumulada de
+`r f0(ej_gen$espacio_semanas)` semanas.
+
+| Componente | Área | Plan | Índice |
+|---|---|---|---|
+| Duración media | `r f0(ej_gen$espacio_semanas)` / `r ej_gen$n_espacios` = `r f2(ej_gen$duracion_media)` semanas | `r f2(duracion_referencia)` semanas | **DR** = `r f2(ej_gen$duracion_relativa)` |
+| Intensidad | `r f0(ej_gen$horas_totales)` / `r f0(ej_gen$espacio_semanas)` = `r f2(ej_gen$intensidad_ponderada)` h/sem | `r f2(intensidad_referencia)` h/sem | **IR** = `r f2(ej_gen$intensidad_relativa)` |
+| Participación | `r f2(ej_gen$porcentaje_horas)` % de las horas | `r f2(ej_gen$porcentaje_espacios)` % de los espacios | **ICHR** = `r f2(ej_gen$ichr)` |
+
+: Cálculo de los perfiles relativos de la Formación General. {#tbl-nota-general}
+
+Comprobación: `r f2(ej_gen$duracion_relativa)` ×
+`r f2(ej_gen$intensidad_relativa)` = `r f2(ej_gen$ichr)`.
+
+## Paso 4. Lectura comparada
+
+`r if (near(ej_esp$duracion_relativa, ej_gen$duracion_relativa)) paste0("Ambas áreas tienen la misma duración relativa (DR = ", f2(ej_esp$duracion_relativa), "), porque todos sus espacios son cuatrimestrales. Por lo tanto, la diferencia entre ellas se explica por completo por la intensidad: ") else "Las dos áreas difieren tanto en duración como en intensidad: "`un
+espacio de la Formación Específica en Ciencias Biológicas ocupa en
+promedio `r f1(ej_esp$intensidad_ponderada)` horas por semana, mientras
+que uno de la Formación General ocupa `r f1(ej_gen$intensidad_ponderada)`.
+En consecuencia, la Formación Específica reúne una proporción de las
+horas prácticamente igual a su proporción de espacios, mientras que la
+Formación General reúne el `r f1(ej_gen$porcentaje_espacios)` % de los
+espacios del plan, pero solo el `r f1(ej_gen$porcentaje_horas)` % de sus
+horas.
+
+De manera equivalente, el ICHR puede leerse como el cociente entre la
+carga media por espacio del área y la del plan
+(`r f2(magnitud_referencia)` h): `r f0(ej_esp$media_horas)` h en la
+Formación Específica y `r f0(ej_gen$media_horas)` h en la Formación
+General.
+
+## Utilidad para el ajuste de la carga horaria
+
+Por tratarse de medidas relativas, una reducción proporcional de las
+horas de todos los espacios, con la misma duración del cursado,
+conservaría los valores de los tres índices: el plan tendría menos
+horas, pero la misma estructura relativa del tiempo curricular. Las
+áreas con una carga media inferior a la del plan (ICHR menor que 1),
+como `r texto_areas_bajo`, mantendrían su posición relativa. Los ajustes
+diferenciados, en cambio, modifican las participaciones de las áreas y
+la combinación de duración e intensidad que caracteriza a cada una.
+
+La descomposición indica, además, sobre qué componente operaría un
+eventual ajuste. En las áreas con mayor duración relativa, como la
+Práctica Profesional Docente, la carga depende sobre todo de la extensión
+de sus espacios, de modo que una reducción afectaría su continuidad
+anual o profundizaría una intensidad ya inferior a la referencia. En las
+áreas con mayor intensidad relativa, como la Formación Específica en
+Ciencias Biológicas, depende de sus horas semanales. Los índices ofrecen
+así una línea de base para evaluar qué rasgos de la organización
+temporal se preservan y cuáles se modifican con cada propuesta de
+adecuación.
+
+# Anexo técnico
+
+Este anexo reúne los indicadores descriptivos y las tablas completas que
+sustentan las respuestas anteriores.
+
+## Estadísticos de las cargas horarias individuales
+
+```{r}
+#| label: tbl-anexo-estadisticos
+#| tbl-cap: "Estadísticos descriptivos de las cargas horarias individuales."
+#| code-summary: "Ver código"
+
+estadisticos |>
+  mutate(across(everything(), as.character)) |>
+  pivot_longer(everything(), names_to = "indicador", values_to = "valor") |>
+  mutate(
+    valor = if_else(
+      indicador == "moda",
+      valor,
+      formato_numero(as.numeric(valor), 2)
+    ),
+    indicador = recode(
+      indicador,
+      n = "Espacios",
+      total = "Carga total (h)",
+      media = "Media (h)",
+      mediana = "Mediana (h)",
+      moda = "Moda (h)",
+      desviacion = "Desviación estándar poblacional (h)",
+      cv = "Coeficiente de variación (%)",
+      minimo = "Mínimo (h)",
+      q1 = "Primer cuartil (h)",
+      q3 = "Tercer cuartil (h)",
+      maximo = "Máximo (h)",
+      rango = "Amplitud (h)",
+      ric = "Rango intercuartílico (h)"
+    )
+  ) |>
+  gt() |>
+  cols_label(indicador = "Indicador", valor = "Valor") |>
+  estilo_tabla_curricular()
+```
+
+## Magnitud, duración e intensidad por área de formación
+
+Los índices relativos se definen en la metodología. El valor 1
+corresponde al conjunto del currículo.
+
+```{r}
+#| label: tbl-anexo-areas
+#| tbl-cap: "Composición numérica, temporal y horaria e índices relativos por área de formación."
+#| code-summary: "Ver código"
+
+tabla_areas |>
+  select(
+    area_corta, n_espacios, horas_totales, porcentaje_espacios,
+    porcentaje_duracion, porcentaje_horas,
+    duracion_relativa, intensidad_relativa, ichr
+  ) |>
+  gt() |>
+  cols_label(
+    area_corta = "Área",
+    n_espacios = "n",
+    horas_totales = "Horas",
+    porcentaje_espacios = "Espacios (%)",
+    porcentaje_duracion = "Duración (%)",
+    porcentaje_horas = "Horas (%)",
+    ichr = "ICHR",
+    duracion_relativa = "DR",
+    intensidad_relativa = "IR"
+  ) |>
+  tab_spanner(
+    label = "Participación",
+    columns = starts_with("porcentaje")
+  ) |>
+  tab_spanner(
+    label = "Índices relativos",
+    columns = c(duracion_relativa, intensidad_relativa, ichr)
+  ) |>
+  fmt_number(
+    columns = starts_with("porcentaje"),
+    decimals = 1,
+    dec_mark = ","
+  ) |>
+  fmt_number(
+    columns = c(ichr, duracion_relativa, intensidad_relativa),
+    decimals = 2,
+    dec_mark = ","
+  ) |>
+  estilo_tabla_curricular()
+```
+
+## Distribución por cuatrimestre
+
+```{r}
+#| label: tbl-anexo-periodos
+#| tbl-cap: "Carga horaria, horas semanales y espacios activos por cuatrimestre."
+#| code-summary: "Ver código"
+
+tabla_periodos |>
+  mutate(periodo_texto = nombre_periodo(periodo)) |>
+  select(
+    periodo_texto, horas, horas_cuatrimestrales, horas_anuales,
+    ihsm_total, espacios_activos, intensidad_por_espacio
+  ) |>
+  gt() |>
+  cols_label(
+    periodo_texto = "Cuatrimestre",
+    horas = "Horas",
+    horas_cuatrimestrales = "De materias cuatrimestrales",
+    horas_anuales = "De materias anuales",
+    ihsm_total = "h/semana",
+    espacios_activos = "Materias",
+    intensidad_por_espacio = "h/semana por materia"
+  ) |>
+  fmt_number(
+    columns = c(ihsm_total, intensidad_por_espacio),
+    decimals = 1,
+    dec_mark = ","
+  ) |>
+  estilo_tabla_curricular()
+```
+
+## Concentración horaria
+
+La concentración se describe mediante la participación del espacio de
+mayor carga (Cmax) y de los tres de mayor carga (C3) dentro de cada
+agrupamiento. La densidad (DEC) expresa el número de espacios por cada
+100 h y es la inversa de la carga media por espacio.
+
+```{r}
+#| label: tbl-anexo-concentracion
+#| tbl-cap: "Densidad y concentración horaria por área de formación."
+#| code-summary: "Ver código"
+
+concentracion_areas |>
+  arrange(desc(horas)) |>
+  gt() |>
+  cols_label(
+    area_corta = "Área",
+    n_espacios = "n",
+    horas = "Horas",
+    magnitud_media = "Media (h)",
+    dec = "DEC",
+    cmax = "Cmax (%)",
+    c3 = "C3 (%)"
+  ) |>
+  fmt_number(
+    columns = c(magnitud_media, dec, cmax, c3),
+    decimals = 2,
+    dec_mark = ","
+  ) |>
+  estilo_tabla_curricular() |>
+  tab_source_note(
+    source_note = "En agrupamientos con un único espacio, Cmax y C3 son iguales a 100 %."
+  )
+```
+
+## Base documental completa
+
+```{r}
+#| label: tbl-anexo-documental
+#| code-summary: "Ver código"
+
+reactable(
+  matriz_documental |>
+    select(id, asignatura, anio, regimen, cuatrimestre, area_corta, horas_totales),
+  searchable = TRUE,
+  sortable = TRUE,
+  striped = TRUE,
+  defaultPageSize = 10,
+  defaultColDef = colDef(
+    na = "Sin dato",
+    headerStyle = list(background = verde_profundo, color = "white")
+  ),
+  columns = list(
+    id = colDef(name = "ID", width = 55),
+    asignatura = colDef(name = "Espacio curricular", minWidth = 220),
+    anio = colDef(name = "Año", width = 65),
+    regimen = colDef(name = "Régimen"),
+    cuatrimestre = colDef(name = "Cuatrimestre"),
+    area_corta = colDef(name = "Área", minWidth = 170),
+    horas_totales = colDef(name = "Horas")
+  ),
+  theme = reactableTheme(
+    color = gris_texto,
+    borderColor = gris_borde,
+    stripedColor = fondo_suave
+  )
+)
+```
+
+# Reproducibilidad
+
+El análisis se desarrolló mediante procedimientos reproducibles
+implementados en R e integrados en un documento Quarto. Las bases, las
+tablas y las figuras se exportan como archivos independientes en las
+carpetas `resultados` y `figuras`.
+
+```{r}
+#| label: exportacion-integral
+#| include: false
+
+archivos_resultados <- list(
+  "01_estadisticos_descriptivos" = estadisticos,
+  "02_frecuencias_horarias" = tabla_frecuencias,
+  "03_composicion_areas" = tabla_areas,
+  "04_composicion_campos" = tabla_campos,
+  "05_distribucion_anual" = tabla_anios,
+  "06_composicion_anual_areas" = tabla_anio_area,
+  "07_distribucion_periodos" = tabla_periodos,
+  "08_composicion_periodos_areas" = tabla_periodo_area,
+  "09_concentracion_areas" = concentracion_areas,
+  "10_concentracion_periodos" = concentracion_periodos,
+  "11_matriz_individual" = matriz_individual,
+  "12_matriz_documental" = matriz_documental,
+  "13_base_temporal_expandida" = plan_temporal,
+  "14_escenarios_referencia" = escenarios,
+  "15_creditos_anio" = creditos_anio,
+  "16_creditos_magnitud" = creditos_magnitud
+)
+
+purrr::iwalk(
+  archivos_resultados,
+  function(datos, nombre) {
+    write_csv(datos, file.path("resultados", paste0(nombre, ".csv")), na = "NA")
+  }
+)
+
+write_xlsx(
+  archivos_resultados,
+  "resultados/arquitectura_temporal_integral.xlsx"
+)
+
+figuras_informe <- list(
+  fig_01_carga_escenarios = list(figura_carga, 10, 8),
+  fig_02_reparto_campos = list(figura_reparto, 10, 5.5),
+  fig_03_duracion_intensidad = list(figura_espacios, 10, 6.5),
+  fig_04_distribucion_carrera = list(figura_carrera, 10, 6),
+  fig_05_mapa_espacios = list(figura_mapa, 12, 13),
+  fig_06_semana_estudiante = list(figura_semana, 11, 8),
+  fig_07_ventanas_factor = list(figura_ventanas, 10, 6)
+)
+
+purrr::iwalk(
+  figuras_informe,
+  function(figura, nombre) {
+    guardar_figura_curricular(
+      figura[[1]],
+      nombre,
+      ancho = figura[[2]],
+      alto = figura[[3]]
+    )
+  }
+)
+```
+
+```{r}
+#| label: auditoria-integral
+#| include: false
+
+auditoria <- tibble(
+  control = c(
+    "Espacios documentales",
+    "Espacios con carga horaria",
+    "Carga horaria total",
+    "Duración acumulada (espacio-semanas)",
+    "Registros espacio-cuatrimestre",
+    "Carga por áreas",
+    "Carga por campos",
+    "Carga por años",
+    "Carga por cuatrimestres",
+    "Carga de la matriz individual",
+    "Registros de la matriz documental",
+    "Espacios sin carga documentada"
+  ),
+  esperado = c(40, 39, 3165, 690, 46, rep(3165, 5), 40, 1),
+  observado = c(
+    nrow(plan),
+    nrow(plan_mdi),
+    sum(plan_mdi$horas_totales),
+    sum(plan_mdi$semanas_nominales),
+    nrow(plan_temporal),
+    sum(tabla_areas$horas_totales),
+    sum(tabla_campos$horas_totales),
+    sum(tabla_anios$horas_totales),
+    sum(tabla_periodos$horas),
+    sum(matriz_individual$horas_totales),
+    nrow(matriz_documental),
+    sum(is.na(plan$horas_totales))
+  )
+) |>
+  mutate(
+    verificado = near(esperado, observado),
+    estado = if_else(verificado, "Verificado", "Revisar")
+  )
+
+stopifnot(all(auditoria$verificado))
+
+write_csv(auditoria, "resultados/17_auditoria_integridad.csv")
+```
+
+::: {.callout-note collapse="true" appearance="simple" icon=false}
+## Consultar los controles de integridad
+
+```{r}
+#| label: tbl-auditoria-integridad
+#| tbl-cap: "Controles de integridad de la base y de los resultados."
+#| echo: false
+
+auditoria |>
+  select(control, esperado, observado, estado) |>
+  gt() |>
+  cols_label(
+    control = "Control",
+    esperado = "Esperado",
+    observado = "Observado",
+    estado = "Estado"
+  ) |>
+  estilo_tabla_curricular()
+```
+:::
+
+::: {.callout-note collapse="true" appearance="simple" icon=false}
+## Consultar el entorno computacional
+
+```{r}
+#| label: entorno-computacional
+#| echo: false
+
+sessionInfo()
+```
+:::
