@@ -1,0 +1,312 @@
+
+/* =========================================================
+   ARQUITECTURA TEMPORAL DEL CURRÍCULO
+   Sistema de identidad visual del informe
+   ========================================================= */
+
+/* 1. Paleta cromática */
+
+:root {
+  --verde-profundo: #183B36;
+  --verde-petroleo: #246F68;
+  --verde-salvia: #83B5AA;
+  --verde-claro: #EAF3F0;
+  --ocre: #C4A16A;
+  --naranja: #C47D32;
+  --gris-texto: #334155;
+  --gris-secundario: #64748B;
+  --gris-borde: #DCE5E1;
+  --fondo-suave: #F7F9F8;
+  --blanco: #FFFFFF;
+}
+
+/* 2. Tipografía y cuerpo general */
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--gris-texto);
+  background-color: var(--blanco);
+}
+
+main {
+  padding-bottom: 50px;
+}
+
+p {
+  margin-bottom: 1.1rem;
+}
+
+/* 3. Encabezado principal */
+
+#title-block-header {
+  background: linear-gradient(
+    135deg,
+    #183B36 0%,
+    #246F68 100%
+  );
+  padding: 36px 32px;
+  margin-bottom: 40px;
+  border-radius: 8px;
+  border-bottom: 5px solid var(--ocre);
+  color: var(--blanco);
+}
+
+#title-block-header .title {
+  color: var(--blanco);
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.8px;
+  margin-bottom: 18px;
+  border: none;
+}
+
+#title-block-header .subtitle {
+  color: #D9EBE6;
+  font-size: 1.15rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+#title-block-header .quarto-title-meta,
+#title-block-header .quarto-title-meta-heading,
+#title-block-header .quarto-title-meta-contents {
+  color: #D9EBE6;
+}
+
+/* 4. Jerarquía de títulos */
+
+h1 {
+  color: var(--verde-profundo);
+  font-size: 2rem;
+  font-weight: 700;
+  margin-top: 2.5rem;
+  margin-bottom: 1.3rem;
+  padding-bottom: 10px;
+  border-bottom: 3px solid var(--verde-petroleo);
+}
+
+h2 {
+  color: var(--verde-profundo);
+  font-size: 1.6rem;
+  font-weight: 650;
+  margin-top: 2.3rem;
+  margin-bottom: 1.2rem;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--gris-borde);
+}
+
+h3 {
+  color: var(--verde-petroleo);
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-top: 1.8rem;
+  margin-bottom: 1rem;
+}
+
+h4 {
+  color: var(--verde-petroleo);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.header-section-number {
+  color: var(--verde-petroleo);
+  font-weight: 600;
+}
+
+/* 5. Menú lateral de navegación */
+
+#TOC {
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+#toc-title {
+  color: var(--verde-profundo);
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--ocre);
+}
+
+#TOC a {
+  color: var(--gris-secundario);
+  transition: color 0.2s;
+}
+
+#TOC a:hover {
+  color: var(--verde-petroleo);
+}
+
+#TOC .nav-link.active {
+  color: var(--verde-petroleo) !important;
+  background-color: var(--verde-claro);
+  border-left: 3px solid var(--verde-petroleo);
+  font-weight: 600;
+  border-radius: 0 4px 4px 0;
+}
+
+/* 6. Tablas HTML convencionales */
+
+table.table {
+  width: 100%;
+  margin-top: 1.5rem;
+  margin-bottom: 2rem;
+  font-size: 0.92rem;
+  border-collapse: collapse;
+  border-bottom: 2px solid var(--verde-petroleo);
+}
+
+table.table thead th {
+  background-color: var(--verde-petroleo);
+  color: var(--blanco);
+  font-weight: 600;
+  padding: 11px 10px;
+  border-bottom: 2px solid var(--verde-profundo);
+}
+
+table.table tbody td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--gris-borde);
+}
+
+table.table tbody tr:nth-child(even) {
+  background-color: var(--fondo-suave);
+}
+
+table.table tbody tr:hover {
+  background-color: var(--verde-claro);
+}
+
+/* 7. Figuras y gráficos */
+
+figure {
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+}
+
+figure img {
+  max-width: 100%;
+  height: auto;
+}
+
+.quarto-figure {
+  padding: 15px 0;
+}
+
+/* 8. Epígrafes de figuras y tablas */
+
+figcaption,
+.figure-caption,
+.table-caption,
+caption {
+  color: var(--gris-secundario);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  padding-top: 10px;
+}
+
+/* 9. Bloques de código R */
+
+div.sourceCode {
+  background-color: var(--fondo-suave);
+  border: 1px solid var(--gris-borde);
+  border-left: 4px solid var(--verde-salvia);
+  border-radius: 5px;
+  padding: 8px;
+}
+
+pre.sourceCode {
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+details.code-fold {
+  margin-top: 12px;
+  margin-bottom: 16px;
+}
+
+details.code-fold > summary {
+  color: var(--verde-petroleo);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* 10. Enlaces y énfasis */
+
+a {
+  color: var(--verde-petroleo);
+}
+
+a:hover {
+  color: var(--naranja);
+}
+
+strong {
+  color: var(--verde-profundo);
+  font-weight: 650;
+}
+
+/* 11. Citas y notas */
+
+blockquote {
+  background-color: var(--fondo-suave);
+  border-left: 4px solid var(--ocre);
+  padding: 15px 20px;
+  color: var(--gris-texto);
+}
+
+.footnotes {
+  font-size: 0.85rem;
+  color: var(--gris-secundario);
+}
+
+/* 12. Recuadros informativos de Quarto */
+
+.callout {
+  border-radius: 5px;
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.callout.callout-style-default {
+  border-left-color: var(--verde-petroleo);
+}
+
+/* 13. Separadores */
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--gris-borde);
+  margin: 2rem 0;
+}
+
+/* 14. Adaptación a pantallas pequeñas */
+
+@media (max-width: 768px) {
+  body {
+    font-size: 15px;
+  }
+
+  #title-block-header {
+    padding: 24px 20px;
+  }
+
+  #title-block-header .title {
+    font-size: 1.9rem;
+  }
+
+  h1 {
+    font-size: 1.7rem;
+  }
+
+  h2 {
+    font-size: 1.4rem;
+  }
+}
