@@ -1,4 +1,4 @@
-# Arquitectura temporal del currículo del PUCB
+# Arquitectura temporal del currículo del PUCB 
 
 Materiales complementarios de la Nota Técnica *Arquitectura temporal del
 currículo del Profesorado Universitario en Ciencias Biológicas: línea de base
