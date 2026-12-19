@@ -1,0 +1,44 @@
+cff-version: 1.2.0
+message: "Si usás estos materiales, citalos con los datos de este archivo."
+type: software
+title: "Análisis temporal del plan de estudios del Profesorado Universitario en Ciencias Biológicas (UNaM): materiales reproducibles para la adecuación al SACAU"
+abstract: >-
+  Materiales reproducibles de un análisis temporal del plan de estudios del
+  Profesorado Universitario en Ciencias Biológicas (PUCB) de la Facultad de
+  Ciencias Forestales, Universidad Nacional de Misiones (UNaM), que aporta
+  elementos para discutir su adecuación al Sistema Argentino de Créditos
+  Académicos Universitarios (SACAU). El análisis examina la duración, la
+  intensidad semanal y la carga horaria de los espacios curriculares por área
+  de formación. El depósito reúne la base curricular, el informe reproducible,
+  el complemento metodológico y un simulador interactivo para explorar
+  escenarios de horas de interacción pedagógica, trabajo autónomo estudiantil
+  y créditos académicos.
+authors:
+  - family-names: Romero
+    given-names: Julio Alfredo
+    orcid: "https://orcid.org/0000-0003-2223-6391"
+    affiliation: National University of Misiones
+version: v1.0
+date-released: "2026-12-11"
+license: MIT
+doi: 10.5281/zenodo.25105937
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25105937
+    description: "DOI de todas las versiones (siempre apunta a la última)"
+  - type: doi
+    value: 10.5281/zenodo.25105938
+    description: "DOI de la versión v1.0"
+repository-code: "https://github.com/JR-1979/arquitectura-temporal-pucb"
+keywords:
+  - SACAU
+  - créditos académicos universitarios
+  - diseño curricular
+  - carga horaria
+  - trabajo autónomo estudiantil
+  - university academic credits
+  - curriculum design
+  - student workload
+  - teacher education
+  - Profesorado en Ciencias Biológicas
+  - higher education
