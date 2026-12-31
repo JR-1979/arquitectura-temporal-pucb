@@ -1,5 +1,7 @@
 # Arquitectura temporal del currículo del PUCB
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25105937.svg)](https://doi.org/10.5281/zenodo.25105937)
+
 Materiales complementarios de la Nota Técnica *Arquitectura temporal del
 currículo del Profesorado Universitario en Ciencias Biológicas: línea de base
 para la adecuación curricular en el marco del SACAU* (Universidad Nacional de
@@ -31,6 +33,14 @@ Para reproducir el informe, abrir `informe.qmd` en RStudio con la carpeta
 Los escenarios y factores de trabajo total tienen carácter exploratorio. No
 constituyen propuestas de modificación curricular ni estimaciones empíricas
 del trabajo autónomo de los estudiantes.
+
+## Cómo citar
+
+Romero, J. A. (2026). *Análisis temporal del plan de estudios del Profesorado
+Universitario en Ciencias Biológicas (UNaM): materiales reproducibles para la
+adecuación al SACAU* [Software]. Zenodo. https://doi.org/10.5281/zenodo.25105937
+
+Este DOI reúne todas las versiones y siempre lleva a la más reciente.
 
 ## Autor
 
